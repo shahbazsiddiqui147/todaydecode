@@ -29,6 +29,21 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Deploy on Coolify (Docker)
+
+This app is packaged for a self-hosted Coolify deployment:
+
+- Build from the root `Dockerfile` (multi-stage Node 24 Alpine, Next.js standalone, port 3000).
+- Set runtime env vars, including `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_SECRET`, and `NEXTAUTH_URL`.
+- Mount persistent storage at `/app/public/uploads`.
+- Health checks should hit `/api/health/` (`trailingSlash` is enabled).
+- Do **not** run `prisma migrate deploy` or `prisma db push` on container start. The image only generates the Prisma client at build time.
+
+```bash
+docker build -t todaydecode .
+docker run --rm -p 3000:3000 --env-file .env todaydecode
+```
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

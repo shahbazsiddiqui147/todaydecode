@@ -18,6 +18,10 @@ import {
 import { Footer } from "@/components/layout/footer";
 import { AdScripts } from "@/components/monetization/AdScripts";
 
+// Public chrome reads live CMS data. Render at request time so a Docker/Coolify
+// image build without database access cannot freeze empty navigation or settings.
+export const dynamic = "force-dynamic";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

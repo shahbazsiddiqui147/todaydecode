@@ -3,7 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/seo";
 import { publicPath } from "@/lib/paths";
 
-// Rebuild hourly so newly published articles appear without a redeploy
+// Rebuild hourly so newly published articles appear without a redeploy.
+// force-dynamic keeps Coolify image builds (no database) from publishing a
+// sitemap that only contains the static fallback routes.
+export const dynamic = "force-dynamic";
 export const revalidate = 3600;
 
 function slugKey(slug: string) {
