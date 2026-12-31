@@ -84,7 +84,7 @@ export function MobileNav({ isOpen, onClose, categories }: MobileNavProps) {
 
                             {/* User Access Section (Mobile Only) */}
                             <div className="space-y-4 pt-4">
-                                <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] border-b border-white/5 pb-2">Platform Access</h4>
+                                <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] border-b border-white/5 pb-2">Account</h4>
                                 <Link
                                     href="/auth/signup/"
                                     onClick={onClose}
@@ -101,7 +101,7 @@ export function MobileNav({ isOpen, onClose, categories }: MobileNavProps) {
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center space-x-2">
                                     <div className="h-1.5 w-1.5 rounded-full bg-accent-green animate-pulse" />
-                                    <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Platform Status: Active</span>
+                                    <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Independent research</span>
                                 </div>
                                 <span className="text-[8px] font-black text-slate-600 uppercase">v2.4.0</span>
                             </div>

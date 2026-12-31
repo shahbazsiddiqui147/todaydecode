@@ -8,19 +8,7 @@ import { MethodologyBadge } from "@/components/intel/methodology-badge";
 import { CitationTool } from "@/components/intel/citation-tool";
 import { PaywallGate } from "@/components/monetization/paywall-gate";
 import { AdUnit } from "@/components/monetization/AdUnit";
-
-const FORMAT_LABELS: Record<string, string> = {
-    POLICY_BRIEF:      "Policy Brief",
-    STRATEGIC_REPORT:  "Strategic Report",
-    COMMENTARY:        "Commentary",
-    RISK_ASSESSMENT:   "Risk Assessment",
-    SCENARIO_ANALYSIS: "Scenario Analysis",
-    DATA_INSIGHT:      "Data Insight",
-    ANNUAL_OUTLOOK:    "Annual Outlook",
-    POLICY_TOOLKIT:    "Policy Toolkit",
-    NEWS_BRIEF:        "News Brief",
-    CURRENT_AFFAIRS:   "Current Affairs",
-};
+import { formatLabel } from "@/lib/constants/formats";
 
 const RISK_COLOR = (score: number) =>
     score > 70 ? "text-accent-red" : score > 40 ? "text-yellow-400" : "text-emerald-400";
@@ -48,7 +36,7 @@ export const UnifiedArticleTemplate: React.FC<Props> = ({
         ? structuredData.affectedSectors
         : [];
 
-    const formatLabel = FORMAT_LABELS[article.format] || "Analysis";
+    const publicationLabel = formatLabel(article.format);
 
     return (
         <div className="unified-article max-w-screen-2xl mx-auto pb-24">
@@ -73,7 +61,7 @@ export const UnifiedArticleTemplate: React.FC<Props> = ({
                     {/* Badges */}
                     <div className="flex items-center gap-3 mb-6 flex-wrap">
                         <Badge className="bg-accent-red/90 text-white rounded-sm px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em]">
-                            {formatLabel}
+                            {publicationLabel}
                         </Badge>
                         <MethodologyBadge />
                     </div>
@@ -135,7 +123,7 @@ export const UnifiedArticleTemplate: React.FC<Props> = ({
                             <div className="space-y-4">
                                 <div>
                                     <div className="flex justify-between mb-1.5">
-                                        <span className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Risk Intensity</span>
+                                        <span className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Risk level</span>
                                         <span className={cn("text-[11px] font-black", RISK_COLOR(article.riskScore))}>
                                             {article.riskScore}%
                                         </span>

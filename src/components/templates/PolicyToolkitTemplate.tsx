@@ -66,7 +66,7 @@ export const PolicyToolkitTemplate: React.FC<PolicyToolkitTemplateProps> = ({
                                     <div className="space-y-2">
                                         <h3 className="text-lg font-black uppercase tracking-tight dark:text-white">{step.title || `Phase ${i + 1}`}</h3>
                                         <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed uppercase tracking-tight">
-                                            {step.description || "Synthesizing mitigation protocols for high-volatility environments."}
+                                            {step.description || "Synthesizing practical steps for high-volatility environments."}
                                         </p>
                                     </div>
                                 </div>
@@ -138,7 +138,7 @@ export const PolicyToolkitTemplate: React.FC<PolicyToolkitTemplateProps> = ({
                                     <ExternalLink className="h-3 w-3 text-slate-500" />
                                 </div>
                                 <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all cursor-pointer group">
-                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest group-hover:text-white transition-colors">Protocol Checklist</span>
+                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest group-hover:text-white transition-colors">Implementation checklist</span>
                                     <ExternalLink className="h-3 w-3 text-slate-500" />
                                 </div>
                             </div>

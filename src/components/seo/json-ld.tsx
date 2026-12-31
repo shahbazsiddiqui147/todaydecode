@@ -140,7 +140,7 @@ export function HomeJsonLd() {
                 name: "Today Decode",
                 url: `${SITE_URL}/`,
                 publisher: { "@id": `${SITE_URL}/#organization` },
-                description: "Strategic analysis of Geopolitics, Economy, Security, and Global Shifts.",
+                description: "Independent research and analysis on geopolitics, the global economy, and public policy.",
             },
         ],
     };

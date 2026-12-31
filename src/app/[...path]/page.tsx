@@ -25,13 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ path: str
 
         const desk = await getCategoryBySlug(path[1]);
         if (desk) {
-            const hasPublishedArticles = (desk.articles?.length ?? 0) > 0;
             return constructMetadata({
-                title: `${desk.name} | Research Topic`,
-                description: desk.description || `Strategic reports and research analysis for ${desk.name}.`,
+                title: `${desk.name} | Research topic`,
+                description: desk.description || `Research and analysis on ${desk.name}.`,
                 path: requestPath,
-                noIndex: !hasPublishedArticles,
-                follow: true,
             });
         }
     }
@@ -40,13 +37,10 @@ export async function generateMetadata({ params }: { params: Promise<{ path: str
     if (path.length === 1) {
         const silo = await getCategoryBySlug(path[0]);
         if (silo) {
-            const hasPublishedArticles = (silo.articles?.length ?? 0) > 0;
             return constructMetadata({
-                title: `${silo.name} | Research & Analysis`,
-                description: silo.description || `In-depth research and analysis reports for ${silo.name}.`,
+                title: `${silo.name} | Research and analysis`,
+                description: silo.description || `Research and analysis on ${silo.name}.`,
                 path: requestPath,
-                noIndex: !hasPublishedArticles,
-                follow: true,
             });
         }
 

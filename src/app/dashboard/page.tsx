@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 export async function generateMetadata() {
     return constructMetadata({
         title: "Dashboard",
-        description: "Your personalized strategic command center.",
+        description: "Your research dashboard.",
         noIndex: true,
     });
 }
@@ -61,18 +61,7 @@ export default async function DashboardPage() {
         orderBy: { createdAt: 'desc' }
     });
 
-    // 4. Aggregate data for the map (only followed regions if any, otherwise global)
-    const regionData: Record<string, number> = {};
-    const aggregations = await prisma.article.groupBy({
-        by: ["region"],
-        where: { status: "PUBLISHED" as any },
-        _avg: { riskScore: true }
-    });
-    aggregations.forEach((item) => {
-        regionData[item.region] = Math.round(item._avg?.riskScore || 0);
-    });
- 
-    // 5. Fetch User Submissions
+    // 4. Fetch User Submissions
     const userSubmissions = await prisma.submission.findMany({
         where: { userId: user.id },
         include: {
@@ -89,26 +78,27 @@ export default async function DashboardPage() {
                 <div className="space-y-2">
                     <div className="flex items-center space-x-2 text-[#22D3EE]">
                         <LayoutDashboard className="h-4 w-4" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em]">Executive Oversight</span>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em]">Your account</span>
                     </div>
-                    <h1 className="text-4xl font-black text-foreground tracking-tight uppercase">
-                        Research <span className="text-[#22D3EE]">Desk</span>
+                    <h1 className="text-4xl font-semibold text-foreground tracking-tight">
+                        Dashboard
                     </h1>
                     <p className="text-muted-foreground text-sm font-medium">
-                        Strategic Monitoring for <span className="text-foreground font-bold">{user.name || "Field Analyst"}</span> // {user.role === 'AUTHOR' ? 'Strategic Analyst' : user.role === 'EDITOR' ? 'Senior Editor' : user.role === 'ADMIN' ? 'Master Administrator' : 'Institutional Guest'}
+                        Signed in as <span className="text-foreground font-bold">{user.name || "Reader"}</span>
+                        {" · "}
+                        {user.role === "AUTHOR" ? "Contributor" : user.role === "EDITOR" ? "Editor" : user.role === "ADMIN" ? "Administrator" : "Reader"}
                     </p>
                 </div>
 
                 <div className="flex items-center space-x-4">
                     <div className="hidden md:flex flex-col items-end mr-4">
-                        <span className="text-[9px] font-black text-accent-green uppercase tracking-widest">Handshake Verified</span>
-                        <span className="text-[9px] font-bold text-slate-600 uppercase tracking-tighter italic">Uplink: Resilient</span>
+                        <span className="text-[9px] font-black text-accent-green uppercase tracking-widest">Account active</span>
                     </div>
 
                     {user.role === 'GUEST' ? (
                         <Link href="/about-us/">
                             <button className="px-4 py-2 bg-accent-red text-white text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-white hover:text-primary transition-all shadow-lg shadow-accent-red/20">
-                                Request Institutional Access
+                                Request access
                             </button>
                         </Link>
                     ) : (
@@ -130,24 +120,24 @@ export default async function DashboardPage() {
                         <div className="flex items-center justify-between">
                             <h2 className="text-sm font-black text-white uppercase tracking-[0.2em] flex items-center gap-2">
                                 <Layers className="h-4 w-4 text-accent-red" />
-                                Regional Watchlist (Global View)
+                                World map
                             </h2>
                             <div className="flex items-center space-x-2">
                                 <span className="h-2 w-2 rounded-full bg-accent-green animate-pulse" />
-                                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Live Monitoring Active</span>
+                                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Country research coming soon</span>
                             </div>
                         </div>
                         <div className="bg-secondary/50 dark:bg-slate-900/50 border border-border-slate rounded-2xl overflow-hidden p-8 backdrop-blur-sm shadow-2xl">
-                            <GlobalRiskMap regionData={regionData} />
+                            <GlobalRiskMap />
                         </div>
                     </div>
 
                     <div className="space-y-8">
                         <div className="flex items-center justify-between">
                             <h2 className="text-sm font-black text-white uppercase tracking-[0.2em]">
-                                Prioritized Strategic Briefs
+                                Latest from your topics
                             </h2>
-                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Based on Followed Desks</span>
+                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Followed topics</span>
                         </div>
 
                         {followedArticles.length > 0 ? (
@@ -167,8 +157,8 @@ export default async function DashboardPage() {
                             </div>
                         ) : (
                             <div className="p-12 border-2 border-dashed border-slate-800 rounded-2xl text-center bg-slate-900/20">
-                                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">No active research in followed silos.</p>
-                                <p className="text-xs text-slate-600 mt-2 font-medium">Follow a Strategic Silo to populate your prioritized feed.</p>
+                                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">No articles yet in the topics you follow.</p>
+                                <p className="text-xs text-slate-600 mt-2 font-medium">Follow a Topic to populate your prioritized feed.</p>
                             </div>
                         )}
                     </div>
@@ -180,7 +170,7 @@ export default async function DashboardPage() {
                     <div className="bg-secondary/50 dark:bg-slate-900/50 border border-border-slate rounded-xl p-6 space-y-6 backdrop-blur-sm">
                         <div className="flex items-center justify-between">
                             <h3 className="text-[10px] font-black text-foreground dark:text-white uppercase tracking-widest">
-                                Your Followed Desks
+                                Followed topics
                             </h3>
                             <span className="text-[10px] font-bold text-slate-600 uppercase italic">Portfolio Active</span>
                         </div>
@@ -196,11 +186,11 @@ export default async function DashboardPage() {
                                         <span className="text-[10px] font-bold text-muted-foreground dark:text-slate-300 group-hover:text-foreground dark:group-hover:text-white uppercase tracking-widest">
                                             {w.category?.name || "Global Sector"}
                                         </span>
-                                        <span className="text-[9px] font-black text-accent-red opacity-0 group-hover:opacity-100 transition-opacity">GO TO DESK</span>
+                                        <span className="text-[9px] font-black text-accent-red opacity-0 group-hover:opacity-100 transition-opacity">View topic</span>
                                     </Link>
                                 ))
                             ) : (
-                                <p className="text-[9px] font-bold text-slate-600 uppercase italic">No silos followed.</p>
+                                <p className="text-[9px] font-bold text-slate-600 uppercase italic">No topics followed yet.</p>
                             )}
                         </div>
                     </div>
@@ -293,7 +283,7 @@ export default async function DashboardPage() {
                                             <span className="text-[8px] font-bold text-slate-400 dark:text-slate-600 uppercase tracking-widest">
                                                 {new Date(b.createdAt).toLocaleDateString()}
                                             </span>
-                                            <span className="text-[8px] font-black text-accent-red uppercase tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">ACCESS READ</span>
+                                            <span className="text-[8px] font-black text-accent-red uppercase tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">Read</span>
                                         </div>
                                     </Link>
                                 ))
@@ -309,17 +299,16 @@ export default async function DashboardPage() {
                             <div className="bg-accent-red/20 p-2 rounded-lg">
                                 <Bell className="h-4 w-4 text-accent-red" />
                             </div>
-                            <h3 className="text-[10px] font-black text-foreground dark:text-white uppercase tracking-widest">Strategic Insight Alerts</h3>
+                            <h3 className="text-[10px] font-black text-foreground dark:text-white uppercase tracking-widest">Updates</h3>
                         </div>
 
                         <div className="space-y-4">
                             <div className="space-y-1">
                                 <div className="flex items-center space-x-2">
-                                    <span className="text-[10px] font-black text-accent-red uppercase">Critical</span>
-                                    <span className="text-[10px] text-slate-500">SYSTEM // PULSE</span>
+                                    <span className="text-[10px] font-black text-slate-400 uppercase">From your topics</span>
                                 </div>
-                                <p className="text-xs text-slate-400 font-medium leading-relaxed italic">
-                                    Monitoring strategic indicators for your followed sectors. Real-time alerts will be delivered here.
+                                <p className="text-xs text-slate-400 font-medium leading-relaxed">
+                                    New articles in the topics you follow will be noted here.
                                 </p>
                             </div>
                         </div>

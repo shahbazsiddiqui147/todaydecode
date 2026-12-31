@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, Lock, Mail, User, AlertTriangle, ArrowRight } from "lucide-react";
+import { BookOpen, Lock, Mail, User, AlertTriangle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { signUp } from "@/lib/actions/auth-actions";
@@ -43,7 +43,7 @@ export default function SignUpPage() {
             <div className="w-full max-w-md space-y-8 animate-in fade-in zoom-in duration-700">
                 <div className="text-center space-y-4">
                     <div className="inline-flex items-center justify-center p-4 rounded-2xl bg-white text-[#0A0F1E] shadow-2xl shadow-white/5 mb-4 scale-110">
-                        <ShieldCheck className="h-8 w-8" />
+                        <BookOpen className="h-8 w-8" />
                     </div>
                     <div className="space-y-1">
                         <h1 className="text-3xl font-black uppercase tracking-tighter text-white">
@@ -79,7 +79,7 @@ export default function SignUpPage() {
                                     name="email"
                                     type="email"
                                     required
-                                    placeholder="analyst@todaydecode.com"
+                                    placeholder="you@example.com"
                                     className="pl-11 h-12 bg-[#020617] border border-[#1E293B] text-[#F1F5F9] placeholder:text-[#475569] rounded-xl focus-visible:ring-[#22D3EE] outline-none transition-all"
                                 />
                             </div>

@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/seo";
 import { publicPath } from "@/lib/paths";
+import { FORMAT_SLUGS, PUBLIC_FORMATS } from "@/lib/constants/formats";
 
 // Rebuild hourly so newly published articles appear without a redeploy.
 // force-dynamic keeps Coolify image builds (no database) from publishing a
@@ -29,6 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: `${SITE_URL}/`, priority: 1.0, changeFrequency: "daily" },
         { url: `${SITE_URL}/contributors/`, priority: 0.7, changeFrequency: "monthly" },
         { url: `${SITE_URL}/pricing/`, priority: 0.7, changeFrequency: "monthly" },
+        { url: `${SITE_URL}/formats/`, priority: 0.6, changeFrequency: "weekly" },
+        ...PUBLIC_FORMATS.map((format) => ({
+            url: `${SITE_URL}/formats/${FORMAT_SLUGS[format]}/`,
+            priority: 0.5,
+            changeFrequency: "weekly" as const,
+        })),
     ];
 
     let cmsPages: MetadataRoute.Sitemap = ALWAYS_CMS_PAGES.map((page) => ({
@@ -52,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             prisma.category.findMany({
                 where: {
                     isVisible: true,
-                    articles: { some: { status: "PUBLISHED" } },
+                    parentId: null,
                 },
                 select: {
                     slug: true,

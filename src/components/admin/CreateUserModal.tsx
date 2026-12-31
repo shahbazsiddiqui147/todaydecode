@@ -36,13 +36,13 @@ export default function CreateUserModal() {
         try {
             const result = await createUser(data);
             if (result?.success) {
-                toast.success("Personnel Induction Successful.");
+                toast.success("User added.");
                 setOpen(false);
             } else {
-                toast.error(result?.error || "Induction failed.");
+                toast.error(result?.error || "Could not add the user.");
             }
         } catch {
-            toast.error("Institutional link severed.");
+            toast.error("Could not add the user.");
         } finally {
             setLoading(false);
         }
@@ -55,7 +55,7 @@ export default function CreateUserModal() {
                 className="h-11 px-6 bg-[#22D3EE] text-[#0F172A] hover:bg-[#06B6D4] text-[10px] font-black uppercase tracking-[0.2em] rounded-xl shadow-[0_0_20px_rgba(34,211,238,0.2)] transition-all"
             >
                 <Plus className="h-4 w-4 mr-2" />
-                Induct Personnel
+                Add user
             </Button>
 
             {open && (
@@ -73,10 +73,10 @@ export default function CreateUserModal() {
                                 <UserPlus className="h-6 w-6 text-[#22D3EE]" />
                             </div>
                             <h2 className="text-2xl font-black uppercase tracking-tighter italic text-[#F1F5F9]">
-                                Induct <span className="text-[#22D3EE] not-italic">Identity</span>
+                                Add <span className="text-[#22D3EE] not-italic">user</span>
                             </h2>
                             <p className="text-[10px] font-black uppercase tracking-widest text-[#94A3B8]">
-                                Manually authorize institutional access.
+                                Create an account and assign a role.
                             </p>
                         </div>
 
@@ -95,14 +95,14 @@ export default function CreateUserModal() {
                             </div>
 
                             <div className="space-y-2 text-left">
-                                <label className="text-[10px] font-black uppercase tracking-widest text-[#F1F5F9] ml-1">Institutional Email</label>
+                                <label className="text-[10px] font-black uppercase tracking-widest text-[#F1F5F9] ml-1">Email</label>
                                 <div className="relative">
                                     <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#94A3B8]" />
                                     <Input
                                         name="email"
                                         type="email"
                                         required
-                                        placeholder="analyst@example.com"
+                                        placeholder="you@example.com"
                                         className="pl-11 h-12 bg-[#020617] border border-[#1E293B] text-[#F1F5F9] rounded-xl focus-visible:ring-[#22D3EE] placeholder:text-[#475569] outline-none transition-all"
                                     />
                                 </div>
@@ -124,17 +124,17 @@ export default function CreateUserModal() {
                             </div>
 
                             <div className="space-y-2 text-left">
-                                <label className="text-[10px] font-black uppercase tracking-widest text-[#F1F5F9] ml-1">Clearance Level</label>
+                                <label className="text-[10px] font-black uppercase tracking-widest text-[#F1F5F9] ml-1">Role</label>
                                 <div className="relative">
                                     <select
                                         name="role"
                                         defaultValue="AUTHOR"
                                         className="w-full h-12 pl-4 pr-10 bg-[#020617] border border-[#1E293B] focus:border-[#22D3EE] text-[#F1F5F9] text-xs font-bold uppercase rounded-xl appearance-none outline-none transition-all"
                                     >
-                                        <option value="AUTHOR">Strategic Analyst / Fellow</option>
+                                        <option value="AUTHOR">Contributor</option>
                                         <option value="EDITOR">Senior Editor</option>
-                                        <option value="ADMIN">Master Administrator</option>
-                                        <option value="GUEST">Institutional Guest</option>
+                                        <option value="ADMIN">Administrator</option>
+                                        <option value="GUEST">Guest</option>
                                     </select>
                                 </div>
                             </div>
@@ -147,7 +147,7 @@ export default function CreateUserModal() {
                                 {loading ? (
                                     <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Processing...</>
                                 ) : (
-                                    "Induct Personnel Identity"
+                                    "Add user"
                                 )}
                             </Button>
                         </form>

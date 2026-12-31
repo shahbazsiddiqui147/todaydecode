@@ -19,13 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     if (!silo) silo = await getCategoryBySlug(category);
 
     if (silo) {
-        const hasPublishedArticles = (silo.articles?.length ?? 0) > 0;
         return constructMetadata({
-            title: `${silo.name} | Topic Analysis`,
-            description: silo.description || `In-depth analysis and research reports for ${silo.name}.`,
+            title: `${silo.name} | Research topic`,
+            description: silo.description || `Research and analysis on ${silo.name}.`,
             path: normalizedSlug,
-            noIndex: !hasPublishedArticles,
-            follow: true,
         });
     }
 
@@ -47,7 +44,7 @@ export default async function CatchAllSlugPage({ params }: { params: Promise<{ c
     const { category } = await params;
     const normalizedSlug = publicPath(category);
 
-    console.log(`[Strategic Handshake] Attempting to resolve Silo/Page: ${normalizedSlug}`);
+    console.log(`Resolving topic or page: ${normalizedSlug}`);
 
     // Unified Data Retrieval
     let silo = await getCategoryBySlug(normalizedSlug);
@@ -89,7 +86,7 @@ function CategoryDesk({ silo }: { silo: any }) {
                             </h1>
 
                             <p className="text-muted-foreground max-w-2xl text-xl font-medium uppercase tracking-tight leading-relaxed">
-                                {silo.description || "Active research tracking and analysis for this global sector."}
+                                {silo.description || "Research and analysis on this topic."}
                             </p>
                         </div>
 
@@ -108,11 +105,11 @@ function CategoryDesk({ silo }: { silo: any }) {
                 <div className="flex items-center justify-between mb-16">
                     <div className="flex items-center gap-3">
                         <h2 className="text-lg font-black uppercase tracking-[0.3em] text-foreground italic border-l-4 border-accent-red pl-4">
-                            Strategic Analysis
+                            Analysis
                         </h2>
                     </div>
                     <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest italic">
-                        {reportCount} Analysis Reports
+                        {reportCount} {reportCount === 1 ? "article" : "articles"}
                     </div>
                 </div>
 
@@ -138,9 +135,9 @@ function CategoryDesk({ silo }: { silo: any }) {
                                 <Activity className="h-8 w-8 text-muted-foreground opacity-20" />
                             </div>
                             <div className="space-y-3">
-                                <p className="text-2xl font-black uppercase tracking-[0.4em] text-foreground italic">Analysis Pending</p>
-                                <p className="text-sm text-muted-foreground font-medium uppercase tracking-[0.1em] max-w-md mx-auto leading-relaxed">
-                                    Platform data is being updated. Our research team is mapping the latest indicators.
+                                <p className="text-2xl font-semibold text-foreground">No articles yet</p>
+                                <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+                                    Research on this topic will appear here once the first article is published.
                                 </p>
                             </div>
                         </div>

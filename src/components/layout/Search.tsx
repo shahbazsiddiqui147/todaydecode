@@ -16,6 +16,7 @@ import {
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { globalSearch } from "@/lib/actions/public-actions";
+import { formatLabel } from "@/lib/constants/formats";
 
 export function Search() {
     const [open, setOpen] = React.useState(false);
@@ -68,10 +69,6 @@ export function Search() {
         command();
     }, []);
 
-    const formatLabel = (format: string) => {
-        return format.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
-    };
-
     return (
         <>
             <button
@@ -88,7 +85,7 @@ export function Search() {
             <Command.Dialog
                 open={open}
                 onOpenChange={setOpen}
-                label="Global Strategic Search"
+                label="Search"
                 className="fixed inset-0 z-50 flex items-start justify-center pt-24"
                 overlayClassName="fixed inset-0 bg-black/80 backdrop-blur-md"
             >
@@ -166,7 +163,7 @@ export function Search() {
                                         <div className="flex flex-col">
                                             <span className="font-bold text-xs uppercase tracking-tight">{item.name}</span>
                                             <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest group-aria-selected:text-[#22D3EE]/70">
-                                                {item.isSilo ? "Strategic Silo" : "Analytical Desk"}
+                                                {item.isSilo ? "Topic" : "Topic"}
                                             </span>
                                         </div>
                                     </Command.Item>

@@ -31,10 +31,10 @@ export default function UserRoleActions({ userId, currentRole, isApproved }: Use
     const [loading, setLoading] = useState(false);
 
     const roles = [
-        { id: "ADMIN", label: "Master Administrator", icon: ShieldAlert },
+        { id: "ADMIN", label: "Administrator", icon: ShieldAlert },
         { id: "EDITOR", label: "Senior Editor", icon: UserCheck },
-        { id: "AUTHOR", label: "Strategic Analyst / Fellow", icon: UserPlus },
-        { id: "GUEST", label: "Institutional Guest", icon: UserMinus },
+        { id: "AUTHOR", label: "Contributor", icon: UserPlus },
+        { id: "GUEST", label: "Guest", icon: UserMinus },
     ];
 
     const handleRoleUpdate = async (newRole: any) => {
@@ -44,12 +44,12 @@ export default function UserRoleActions({ userId, currentRole, isApproved }: Use
         try {
             const result = await updateUserRole(userId, newRole);
             if (result.success) {
-                toast.success(`Personnel clearance calibrated to ${newRole}`);
+                toast.success(`Role updated to ${newRole}`);
             } else {
                 toast.error(result.error || "Calibration failed.");
             }
         } catch (error) {
-            toast.error("Institutional link severed.");
+            toast.error("Could not update the user.");
         } finally {
             setLoading(false);
         }
@@ -60,29 +60,29 @@ export default function UserRoleActions({ userId, currentRole, isApproved }: Use
         try {
             const result = await approveUser(userId);
             if (result?.success) {
-                toast.success("Identity Authorized.");
+                toast.success("Account approved.");
             } else {
-                toast.error(result?.error || "Authorization failed.");
+                toast.error(result?.error || "Could not approve the account.");
             }
         } catch {
-            toast.error("Institutional link severed.");
+            toast.error("Could not update the user.");
         } finally {
             setLoading(false);
         }
     };
 
     const handleDelete = async () => {
-        if (!confirm("Permanently purge this identity from the Users registry?")) return;
+        if (!confirm("Delete this user account?")) return;
         setLoading(true);
         try {
             const result = await deleteUser(userId);
             if (result?.success) {
-                toast.success("Identity Purged from Registry.");
+                toast.success("User deleted.");
             } else {
-                toast.error(result?.error || "Purge failed.");
+                toast.error(result?.error || "Could not delete the user.");
             }
         } catch {
-            toast.error("Institutional link severed.");
+            toast.error("Could not update the user.");
         } finally {
             setLoading(false);
         }
@@ -114,7 +114,7 @@ export default function UserRoleActions({ userId, currentRole, isApproved }: Use
                         ) : (
                             <ChevronDown className="h-3 w-3 mr-2 group-hover:translate-y-0.5 transition-transform" />
                         )}
-                        Calibrate Clearance
+                        Change role
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56 bg-white dark:bg-[#0D1425] border-slate-200 dark:border-[#1E293B] rounded-2xl shadow-2xl p-2">
@@ -152,7 +152,7 @@ export default function UserRoleActions({ userId, currentRole, isApproved }: Use
                         className="flex items-center space-x-3 px-3 py-2.5 rounded-xl cursor-pointer hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 transition-colors"
                     >
                         <Trash2 className="h-4 w-4" />
-                        <span className="text-xs font-black uppercase tracking-tight">Purge Personnel</span>
+                        <span className="text-xs font-black uppercase tracking-tight">Delete user</span>
                     </DropdownMenuItem>
 
                 </DropdownMenuContent>

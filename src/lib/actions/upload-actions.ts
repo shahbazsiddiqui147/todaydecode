@@ -38,6 +38,6 @@ export async function uploadInstitutionalAsset(formData: FormData) {
         };
     } catch (error) {
         console.error("Upload Error:", error);
-        return { success: false, error: "Asset uplink failed." };
+        return { success: false, error: "Upload failed." };
     }
 }

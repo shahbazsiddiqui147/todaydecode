@@ -1,7 +1,7 @@
 "use client";
 
 import { Search } from "./Search";
-import { User, LayoutDashboard, LogOut, ShieldCheck, Menu } from "lucide-react";
+import { User, LayoutDashboard, LogOut, Menu } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useSession, signOut } from "next-auth/react";
 import Link from "next/link";
@@ -70,14 +70,14 @@ export function Header({
                             <Link href="/dashboard/">
                                 <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer hover:bg-white/5 group">
                                     <LayoutDashboard className="h-4 w-4 text-accent-red" />
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-300 group-hover:text-white">Articles</span>
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-300 group-hover:text-white">Dashboard</span>
                                 </DropdownMenuItem>
                             </Link>
                             {(session.user as any).role === "ADMIN" && (
                                 <Link href="/admin/">
                                     <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer hover:bg-white/5 group">
-                                        <ShieldCheck className="h-4 w-4 text-accent-green" />
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-300 group-hover:text-white">Admin Dashboard</span>
+                                        <LayoutDashboard className="h-4 w-4 text-accent-green" />
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-300 group-hover:text-white">Admin</span>
                                     </DropdownMenuItem>
                                 </Link>
                             )}
@@ -87,7 +87,7 @@ export function Header({
                                 className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer hover:bg-accent-red/10 group"
                             >
                                 <LogOut className="h-4 w-4 text-slate-500 group-hover:text-accent-red" />
-                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 group-hover:text-accent-red">Authorize Logout</span>
+                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 group-hover:text-accent-red">Sign out</span>
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>

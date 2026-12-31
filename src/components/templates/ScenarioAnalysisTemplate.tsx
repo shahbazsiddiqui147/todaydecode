@@ -110,7 +110,7 @@ export const ScenarioAnalysisTemplate: React.FC<ScenarioAnalysisTemplateProps> =
                             </div>
 
                             <div className="space-y-2 relative z-10">
-                                <h4 className="text-xs font-black uppercase tracking-[0.3em] text-[#22D3EE]">Critical Signals to Watch</h4>
+                                <h4 className="text-xs font-black uppercase tracking-[0.3em] text-[#22D3EE]">Key indicators to watch</h4>
                                 <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
                                     Early-warning indicators determining scenario trajectory.
                                 </p>

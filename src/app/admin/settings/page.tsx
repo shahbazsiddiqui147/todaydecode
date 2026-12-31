@@ -85,7 +85,7 @@ export default function SettingsPage() {
                 maintenanceMode: data.maintenanceMode
             });
         } catch (err) {
-            toast.error("Archive interface failure.");
+            toast.error("Could not load settings.");
         } finally {
             setLoading(false);
         }
@@ -96,12 +96,12 @@ export default function SettingsPage() {
         try {
             const res = await upsertSiteSettings(formData);
             if (res.success) {
-                toast.success("Global parameters finalized.");
+                toast.success("Settings saved.");
             } else {
-                toast.error(res.error || "Uplink rejected.");
+                toast.error(res.error || "Could not save settings.");
             }
         } catch (err) {
-            toast.error("Network synchronization error.");
+            toast.error("Could not save settings.");
         } finally {
             setSaving(false);
         }
@@ -138,7 +138,7 @@ export default function SettingsPage() {
                     <div className="bg-[#020617] border border-[#1E293B] p-10 rounded-[2.5rem] shadow-2xl space-y-10">
                         <div className="flex items-center gap-4 border-b border-[#1E293B] pb-6">
                             <ImageIcon className="h-5 w-5 text-[#22D3EE]" />
-                            <h2 className="text-xs font-black uppercase tracking-widest italic text-foreground">Visual Identity Nodes</h2>
+                            <h2 className="text-xs font-black uppercase tracking-widest italic text-foreground">Branding</h2>
                         </div>
 
                         <div className="space-y-10">
@@ -175,11 +175,11 @@ export default function SettingsPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             {[
-                                { id: "x", label: "X (Twitter) Terminal", placeholder: "https://x.com/username" },
-                                { id: "linkedin", label: "LinkedIn Dossier", placeholder: "https://linkedin.com/in/username" },
-                                { id: "facebook", label: "Facebook Node", placeholder: "https://facebook.com/username" },
-                                { id: "instagram", label: "Instagram Node", placeholder: "https://instagram.com/username" },
-                                { id: "pinterest", label: "Pinterest Node", placeholder: "https://pinterest.com/username" },
+                                { id: "x", label: "X profile", placeholder: "https://x.com/username" },
+                                { id: "linkedin", label: "LinkedIn profile", placeholder: "https://linkedin.com/in/username" },
+                                { id: "facebook", label: "Facebook account", placeholder: "https://facebook.com/username" },
+                                { id: "instagram", label: "Instagram account", placeholder: "https://instagram.com/username" },
+                                { id: "pinterest", label: "Pinterest account", placeholder: "https://pinterest.com/username" },
                             ].map((platform) => (
                                 <div key={platform.id} className="space-y-4 p-6 rounded-3xl bg-[#020617]/50 border border-[#1E293B] transition-all hover:border-[#22D3EE]/30 group">
                                     <div className="flex items-center justify-between">
@@ -254,9 +254,8 @@ export default function SettingsPage() {
                                 <Shield className="h-3.5 w-3.5 opacity-40" />
                                 <span className="uppercase tracking-widest italic">Aesthetic Framework</span>
                             </div>
-                            <p>// Trailing Slash Enforcement: <span className="text-[#22D3EE]">ACTIVE</span></p>
-                            <p>// Institutional Border Hardening: <span className="text-[#22D3EE]">ACTIVE</span></p>
-                            <p>// Dark Mode Persistence: <span className="text-[#22D3EE]">FORCED</span></p>
+                            <p>Trailing slashes are kept on public URLs.</p>
+                            <p>The site uses the dark theme.</p>
                         </div>
                     </div>
 

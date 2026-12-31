@@ -54,7 +54,7 @@ model Category {
   name        String      @unique
   slug        String      @unique
   description String?
-  leadAnalyst String?     @default("Strategic Oversight Group")
+  leadAnalyst String?     @default("Editorial team")
   order       Int         @default(0)
   isVisible   Boolean     @default(true)
   icon        String?

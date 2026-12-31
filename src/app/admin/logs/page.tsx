@@ -24,12 +24,12 @@ export default function AuditLogsPage() {
                 <div className="p-8 border-b border-[#1E293B] flex items-center space-x-4 bg-[#020617]/50">
                     <ShieldCheck className="h-5 w-5 text-emerald-500" />
                     <div>
-                        <div className="text-sm font-black text-[#F1F5F9] uppercase tracking-tight italic">Framework integrity: Verified</div>
-                        <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-black uppercase tracking-widest">No breaches detected in current cycle.</div>
+                        <div className="text-sm font-black text-[#F1F5F9] uppercase tracking-tight italic">Activity log</div>
+                        <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] font-black uppercase tracking-widest">Recent editorial actions</div>
                     </div>
                 </div>
                 <div className="p-12 text-center text-[#64748B] dark:text-[#94A3B8] font-black uppercase tracking-[0.2em] italic text-xs">
-                    Log Archive Empty // Initializing system monitoring frameworks...
+                    No activity recorded yet
                 </div>
             </div>
         </div>

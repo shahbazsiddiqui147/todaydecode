@@ -87,7 +87,7 @@ export default function AuthorsPage() {
             const data = await getAdminAuthors();
             setAuthors(data as any);
         } catch (err) {
-            toast.error("Failed to connect to personnel node.");
+            toast.error("Could not load authors.");
         } finally {
             setLoading(false);
         }
@@ -118,7 +118,7 @@ export default function AuthorsPage() {
             });
 
             if (res.success) {
-                toast.success(editingAuthor ? "Personnel record updated." : "New analyst initialized.");
+                toast.success(editingAuthor ? "Author saved." : "Author added.");
                 setIsModalOpen(false);
                 setEditingAuthor(null);
                 setFormData({ name: "", slug: "", role: "", affiliation: "", bio: "", image: "", expertise: "" });
@@ -127,7 +127,7 @@ export default function AuthorsPage() {
                 toast.error(res.error || "Server synchronization failed.");
             }
         } catch (err) {
-            toast.error("Network interface error.");
+            toast.error("Could not save the author.");
         }
     };
 
@@ -136,13 +136,13 @@ export default function AuthorsPage() {
         try {
             const res = await deleteAuthor(id);
             if (res.success) {
-                toast.success("Personnel record purged.");
+                toast.success("Author deleted.");
                 loadAuthors();
             } else {
-                toast.error(res.error || "Purge aborted.");
+                toast.error(res.error || "Could not delete.");
             }
         } catch (err) {
-            toast.error("Internal connection error.");
+            toast.error("Could not delete the author.");
         }
     };
 
@@ -181,7 +181,7 @@ export default function AuthorsPage() {
                             <TableHead className="py-5 pl-8 text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Author Role</TableHead>
                             <TableHead className="text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Platform Role</TableHead>
                             <TableHead className="text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Categories</TableHead>
-                            <TableHead className="text-right pr-8 text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Operations</TableHead>
+                            <TableHead className="text-right pr-8 text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -298,7 +298,7 @@ export default function AuthorsPage() {
                                 </div>
                                 <div className="space-y-3">
                                     <label className="text-[10px] font-black uppercase tracking-widest text-[#94A3B8] flex items-center">
-                                        <Globe className="h-3 w-3 mr-2 text-cyan-500" /> Digital Handshake (Slug)
+                                        <Globe className="h-3 w-3 mr-2 text-cyan-500" /> URL slug
                                     </label>
                                     <Input
                                         required

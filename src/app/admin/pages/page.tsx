@@ -122,7 +122,7 @@ export default function PagesManager() {
                 toast.error(res.error || "Delete failed.");
             }
         } catch (err) {
-            toast.error("Internal connection error.");
+            toast.error("Could not delete the page.");
         }
     };
 

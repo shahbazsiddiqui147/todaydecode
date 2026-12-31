@@ -12,14 +12,14 @@ function authorize(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
     if (!authorize(req)) {
-        return NextResponse.json({ error: "Unauthorized clearance level." }, { status: 403 });
+        return NextResponse.json({ error: "Unauthorized." }, { status: 403 });
     }
     return NextResponse.json({ status: "ok" });
 }
 
 export async function POST(req: NextRequest) {
     if (!authorize(req)) {
-        return NextResponse.json({ error: "Unauthorized clearance level." }, { status: 403 });
+        return NextResponse.json({ error: "Unauthorized." }, { status: 403 });
     }
 
     try {
@@ -77,7 +77,10 @@ export async function POST(req: NextRequest) {
         }
 
         // Normalize format
-        const format = VALID_FORMATS.includes(rawFormat) ? rawFormat : 'COMMENTARY';
+        const normalizedFormat = rawFormat === "CURRENT_AFFAIRS" ? "NEWS_BRIEF" : rawFormat;
+        const format = VALID_FORMATS.includes(normalizedFormat) && normalizedFormat !== "POLICY_TOOLKIT"
+            ? normalizedFormat
+            : "COMMENTARY";
 
         // 2. Author Resolution
         let finalAuthorId = authorId;
@@ -96,7 +99,7 @@ export async function POST(req: NextRequest) {
             where: { id: categoryId }
         });
         if (!category) {
-            return NextResponse.json({ error: "Strategic silo (categoryId) does not exist." }, { status: 400 });
+            return NextResponse.json({ error: "That topic does not exist." }, { status: 400 });
         }
 
         // 4. Slug generation. Updates keep the stored slug so indexed URLs do not move.
@@ -193,7 +196,7 @@ export async function POST(req: NextRequest) {
         console.error("Ingestion Failure:", error);
         return NextResponse.json({
             success: false,
-            error: "Internal protocol error during ingestion.",
+            error: "Could not save the article.",
             details: error.message
         }, { status: 500 });
     }

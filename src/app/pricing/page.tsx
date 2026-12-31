@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Shield, Zap, Layers, Globe, Clock, Lock } from "lucide-react";
+import { Check, BookOpen, Zap, Layers, Globe, Clock, Lock } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -17,16 +17,16 @@ const plans = [
         description: "Essential geopolitical updates for general observation.",
         features: [
             "Access to non-premium reports",
-            "Global Risk Map (High Level)",
+            "World map",
             "Basic Search functionality",
-            "Public Analytical briefs",
+            "Public analysis",
         ],
         cta: "Start Reading",
         href: "/",
         highlight: false,
     },
     {
-        name: "Editorial Oversight",
+        name: "Institutional membership",
         price: "$499",
         period: "per month",
         description: "Full strategic access for decision makers and institutions.",
@@ -35,8 +35,8 @@ const plans = [
             "Real-time Assessment Insight (Risk > 80)",
             "Deep-dive Scenario Forecasts",
             "Priority Analyst Queries",
-            "Advanced Historical Vault Access",
-            "Direct PDF Export for Briefings",
+            "Full archive access",
+            "PDF export",
         ],
         cta: "Join Waitlist",
         href: "/about-us/",
@@ -70,8 +70,8 @@ export default function PricingPage() {
                         animate={{ opacity: 1, y: 0 }}
                         className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-accent-cyan/10 border border-accent-cyan/20 text-accent-cyan text-[10px] font-black uppercase tracking-[0.2em]"
                     >
-                        <Shield className="h-3 w-3" />
-                        <span>Advisory Access Control</span>
+                        <BookOpen className="h-3 w-3" />
+                        <span>Membership</span>
                     </motion.div>
 
                     <motion.h1
@@ -80,7 +80,7 @@ export default function PricingPage() {
                         transition={{ delay: 0.1 }}
                         className="text-4xl md:text-7xl font-black text-white uppercase tracking-tighter leading-[0.9] italic"
                     >
-                        Institutional <br /> <span className="text-accent-cyan">Strategic Tiers</span>
+                        Membership <br /> <span className="text-accent-cyan">options</span>
                     </motion.h1>
 
                     <motion.p
@@ -89,7 +89,7 @@ export default function PricingPage() {
                         transition={{ delay: 0.2 }}
                         className="text-slate-400 text-lg max-w-2xl mx-auto font-medium"
                     >
-                        Equip your team with state-of-the-art geopolitical foresight. Choose the level of oversight required for your mission.
+                        Choose the level of access that suits your reading and research needs.
                     </motion.p>
                 </div>
 
@@ -167,7 +167,7 @@ export default function PricingPage() {
                                     {loadingPlan === plan.name ? (
                                         <div className="flex items-center justify-center space-x-2">
                                             <div className="h-3 w-3 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
-                                            <span>INITIALIZING UPLINK...</span>
+                                            <span>Please wait...</span>
                                         </div>
                                     ) : plan.cta}
                                 </button>
@@ -175,7 +175,7 @@ export default function PricingPage() {
 
                             {/* Tactical visual accents */}
                             <div className="absolute bottom-4 right-4 opacity-10">
-                                {plan.highlight ? <Shield className="h-12 w-12 text-accent-cyan" /> : <Layers className="h-12 w-12 text-slate-500" />}
+                                {plan.highlight ? <BookOpen className="h-12 w-12 text-accent-cyan" /> : <Layers className="h-12 w-12 text-slate-500" />}
                             </div>
                         </motion.div>
                     ))}

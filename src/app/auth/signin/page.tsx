@@ -3,15 +3,16 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { ShieldCheck, Lock, Mail, AlertTriangle, ChevronRight } from "lucide-react";
+import { BookOpen, Lock, Mail, AlertTriangle, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Suspense } from "react";
+import { toRelativeCallback } from "@/lib/public-origin";
 
 function SignInContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const callbackUrl = searchParams.get("callbackUrl") || "/admin/";
+    const callbackUrl = toRelativeCallback(searchParams.get("callbackUrl"), "/dashboard/");
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -44,7 +45,7 @@ function SignInContent() {
                 {/* Institutional Header */}
                 <div className="text-center space-y-4">
                     <div className="inline-flex items-center justify-center p-4 rounded-2xl bg-[#020617] text-[#22D3EE] shadow-[0_0_30px_rgba(34,211,238,0.1)] mb-4 group transition-transform hover:scale-105 border border-[#1E293B]">
-                        <ShieldCheck className="h-8 w-8" />
+                        <BookOpen className="h-8 w-8" />
                     </div>
                     <div className="space-y-1">
                         <h1 className="text-3xl font-black uppercase tracking-tighter leading-none text-shadow-institutional">
@@ -68,7 +69,7 @@ function SignInContent() {
                                     name="email"
                                     type="email"
                                     required
-                                    placeholder="analyst@todaydecode.com"
+                                    placeholder="you@example.com"
                                     className="pl-11 h-12 bg-[#020617] border border-[#1E293B] text-[#F1F5F9] placeholder:text-[#475569] rounded-xl focus-visible:ring-[#22D3EE] outline-none transition-all"
                                 />
                             </div>
@@ -102,7 +103,7 @@ function SignInContent() {
                             className="w-full h-14 text-[11px] font-black uppercase tracking-[0.3em] bg-[#22D3EE] text-[#0F172A] hover:bg-[#06B6D4] transition-all rounded-2xl group shadow-[0_0_20px_rgba(34,211,238,0.2)] flex items-center justify-center gap-2"
                             disabled={loading}
                         >
-                            {loading ? "Reconciling..." : (
+                            {loading ? "Signing in..." : (
                                 <>
                                     Sign In
                                     <ChevronRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
@@ -114,7 +115,7 @@ function SignInContent() {
 
                 {/* Strategic Footer */}
                 <p className="text-center text-[9px] text-slate-500 font-black uppercase tracking-[0.2em] leading-relaxed max-w-xs mx-auto opacity-50 relative z-10 p-4">
-                    Today Decode Platform Access
+                    Today Decode account access
                 </p>
             </div>
 
@@ -133,7 +134,7 @@ export default function SignInPage() {
             <div className="min-h-screen bg-[#0A0F1E] flex items-center justify-center">
                 <div className="animate-pulse flex flex-col items-center space-y-6">
                     <div className="h-10 w-10 rounded-xl bg-white/10 border border-white/20" />
-                    <span className="text-[10px] text-slate-500 font-black uppercase tracking-[0.4em] italic">Institutional Handshake...</span>
+                    <span className="text-[10px] text-slate-500 font-black uppercase tracking-[0.4em] italic">Loading sign-in...</span>
                 </div>
             </div>
         }>

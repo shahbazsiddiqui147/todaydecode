@@ -2,7 +2,7 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 async function main() {
-    console.log('--- SEEDING TODAY DECODE INTELLIGENCE VAULT ---');
+    console.log('--- SEEDING TODAY DECODE ---');
 
     // 1. Create Authors
     const author = await prisma.author.upsert({
@@ -13,7 +13,7 @@ async function main() {
             name: 'Dr. Elena Vance',
             slug: 'elena-vance',
             role: 'Strategic Analyst',
-            bio: 'Former intelligence officer specializing in Arctic maritime security and High North geopolitics.',
+            bio: 'Research fellow specializing in Arctic maritime policy and High North geopolitics.',
         },
     });
 

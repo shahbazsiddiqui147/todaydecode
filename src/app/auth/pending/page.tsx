@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck, ArrowLeft, Clock } from "lucide-react";
+import { BookOpen, ArrowLeft, Clock } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -9,7 +9,7 @@ export default function PendingVerificationPage() {
         <div className="min-h-screen bg-[#0A0F1E] flex flex-col items-center justify-center p-6 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-slate-900/40 via-transparent to-transparent">
             <div className="w-full max-w-md space-y-8 animate-in fade-in zoom-in duration-700 text-center">
                 <div className="inline-flex items-center justify-center p-4 rounded-2xl bg-white text-[#0A0F1E] shadow-2xl shadow-white/5 mb-4">
-                    <ShieldCheck className="h-8 w-8" />
+                    <BookOpen className="h-8 w-8" />
                 </div>
 
                 <div className="space-y-4">

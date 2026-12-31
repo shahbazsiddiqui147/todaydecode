@@ -8,13 +8,13 @@ import { z } from "zod";
 import { PublicationFormat, Region } from "@prisma/client";
 
 /**
- * Toggles a user's follow status for a specific category (Strategic Silo).
+ * Toggles a user's follow status for a specific category (Topic).
  */
 export async function toggleFollowSilo(categoryId: string) {
     const session = await getServerSession(authOptions);
     const user = session?.user as { id?: string } | undefined;
     if (!user?.id) {
-        return { error: "Authorization required for Strategic Oversight." };
+        return { error: "Please sign in to follow this topic." };
     }
 
     const userId = user.id;
@@ -48,7 +48,7 @@ export async function toggleFollowSilo(categoryId: string) {
         }
     } catch (error) {
         console.error("Watchlist Toggle Failure:", error);
-        return { error: "Failed to update silo status. System link error." };
+        return { error: "Could not update the followed topic." };
     }
 }
 
@@ -59,7 +59,7 @@ export async function toggleBookmarkArticle(articleId: string) {
     const session = await getServerSession(authOptions);
     const user = session?.user as { id?: string } | undefined;
     if (!user?.id) {
-        return { error: "Authorization required to save analysis." };
+        return { error: "Please sign in to save this article." };
     }
 
     const userId = user.id;
@@ -161,7 +161,7 @@ export async function saveCountryMetric(data: {
     const user = session?.user as any;
 
     if (user?.role !== 'ADMIN') {
-        return { error: "Institutional authority required for metric submission." };
+        return { error: "You do not have permission to update country data." };
     }
 
     try {
@@ -188,7 +188,7 @@ export async function saveCountryMetric(data: {
         return { success: true };
     } catch (error) {
         console.error("Metric Save Failure:", error);
-        return { error: "Failed to authorize metrics. Matrix link error." };
+        return { error: "Could not save country data." };
     }
 }
 

@@ -5,13 +5,11 @@ export async function fetchShellCategories() {
         return await prisma.category.findMany({
             where: {
                 isVisible: true,
-                articles: { some: { status: "PUBLISHED" } },
             },
             include: {
                 children: {
                     where: {
                         isVisible: true,
-                        articles: { some: { status: "PUBLISHED" } },
                     },
                     orderBy: { order: 'asc' }
                 }
@@ -36,7 +34,7 @@ export async function fetchShellMetrics() {
                 status: 'MEDIUM'
             },
             risk: {
-                label: "Global Risk Index",
+                label: "Research overview",
                 value: 72,
                 trend: 4.5,
                 status: 'HIGH'

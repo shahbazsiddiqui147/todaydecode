@@ -39,7 +39,7 @@ export const PolicyBriefTemplate: React.FC<PolicyBriefTemplateProps> = ({
                     <div className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Platform Strategy & Geopolitical Analysis</div>
                 </div>
                 <div className="text-right space-y-1">
-                    <div className="text-[10px] font-black uppercase tracking-widest text-[#111827] dark:text-[#22D3EE]">Strategic Dispatch No. {article.id.substring(0, 8)}</div>
+                    <div className="text-[10px] font-black uppercase tracking-widest text-[#111827] dark:text-[#22D3EE]">Policy Brief No. {article.id.substring(0, 8)}</div>
                     <div className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{formattedDate}</div>
                 </div>
             </div>

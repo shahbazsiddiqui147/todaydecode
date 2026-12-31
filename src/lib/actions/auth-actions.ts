@@ -24,7 +24,7 @@ export async function signUp(formData: FormData) {
         });
 
         if (existingUser) {
-            return { error: "Identity already exists in the Strategic Archive." };
+            return { error: "An account with this email already exists." };
         }
 
         // Hash institutional access framework
@@ -50,6 +50,6 @@ export async function signUp(formData: FormData) {
             return { error: error.issues[0].message };
         }
         console.error("Sign-up Failure:", error);
-        return { error: "Failed to initialize identity. System link error." };
+        return { error: "Could not create the account. Please try again." };
     }
 }

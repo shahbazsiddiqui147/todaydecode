@@ -84,7 +84,7 @@ export default function MapDataPage() {
         });
 
         if (res.success) {
-            toast.success("Institutional metrics synchronized.");
+            toast.success("Country data saved.");
         } else {
             toast.error(res.error || "System synchronization failure.");
         }
@@ -148,10 +148,10 @@ export default function MapDataPage() {
                             </div>
                             <div>
                                 <h2 className="text-xl font-black uppercase tracking-tight italic text-[#F1F5F9]">
-                                    Strategic Profile: {formData.countryName}
+                                    Country profile: {formData.countryName}
                                 </h2>
                                 <p className="text-[10px] font-black text-[#64748B] dark:text-[#94A3B8] uppercase tracking-widest">
-                                    Entity ID: {selectedCode} // Authorization Level 4
+                                    Entity ID: {selectedCode} // Country record
                                 </p>
                             </div>
                         </div>
@@ -185,7 +185,7 @@ export default function MapDataPage() {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <label className="text-[10px] font-black uppercase tracking-widest px-1 text-[#94A3B8]">DEFENCE PROFILE</label>
+                                <label className="text-[10px] font-black uppercase tracking-widest px-1 text-[#94A3B8]">SECURITY PROFILE</label>
                                 <input
                                     value={formData.defenceProfile}
                                     onChange={e => setFormData({ ...formData, defenceProfile: e.target.value })}
@@ -202,7 +202,7 @@ export default function MapDataPage() {
                                 className="flex items-center gap-2 bg-[#F1F5F9] text-[#020617] px-8 py-4 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-white transition-all shadow-xl disabled:opacity-50"
                             >
                                 <Save className="h-4 w-4" />
-                                {saving ? "Synchronizing..." : "Inject Metrics"}
+                                {saving ? "Synchronizing..." : "Save"}
                             </button>
                         </div>
                     </form>

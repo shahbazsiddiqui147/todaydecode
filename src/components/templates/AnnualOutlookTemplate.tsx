@@ -107,7 +107,7 @@ export const AnnualOutlookTemplate: React.FC<AnnualOutlookTemplateProps> = ({
             <div className="max-w-7xl mx-auto px-6 py-32 space-y-12">
                 <div className="flex flex-col items-center space-y-4">
                     <Badge className="bg-slate-100 text-slate-400 dark:bg-white/5 dark:text-slate-500 rounded-none px-4 py-1 text-[10px] font-black uppercase tracking-[0.2em]">
-                        Global Strategic Node
+                        Annual Outlook
                     </Badge>
                     <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter dark:text-white italic text-center">Regional Volatility Index</h2>
                 </div>
