@@ -7,7 +7,7 @@ interface RoleBadgeProps {
 export default function RoleBadge({ role }: RoleBadgeProps) {
     const config: Record<string, { label: string; className: string }> = {
         ADMIN: {
-            label: "Master Administrator",
+            label: "Administrator",
             className: "bg-[#0F172A] text-[#22D3EE] border-[#22D3EE]/30"
         },
         EDITOR: {
@@ -15,11 +15,11 @@ export default function RoleBadge({ role }: RoleBadgeProps) {
             className: "bg-slate-100 text-slate-900 border-slate-200 dark:bg-white/5 dark:text-slate-300 dark:border-white/10"
         },
         AUTHOR: {
-            label: "Strategic Analyst",
+            label: "Contributor",
             className: "bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20"
         },
         GUEST: {
-            label: "Institutional Guest",
+            label: "Guest",
             className: "bg-slate-50 text-slate-500 border-slate-100 dark:bg-white/5 dark:text-slate-500 dark:border-white/5"
         }
     };

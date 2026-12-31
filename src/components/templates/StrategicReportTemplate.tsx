@@ -106,7 +106,7 @@ export const StrategicReportTemplate: React.FC<StrategicReportTemplateProps> = (
                             <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-500 border-b border-white/5 pb-4">Analytical Benchmarks</h4>
                             <div className="space-y-4">
                                 <div className="flex justify-between items-center">
-                                    <span className="text-[9px] font-black uppercase text-slate-400">Risk Intensity</span>
+                                    <span className="text-[9px] font-black uppercase text-slate-400">Risk level</span>
                                     <span className="text-xs font-black text-accent-red">{article.riskScore}%</span>
                                 </div>
                                 <div className="h-1 w-full bg-slate-800 rounded-full">

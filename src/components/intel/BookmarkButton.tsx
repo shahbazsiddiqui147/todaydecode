@@ -28,7 +28,7 @@ export function BookmarkButton({ articleId, className }: BookmarkButtonProps) {
         e.stopPropagation();
 
         if (!session) {
-            toast.error("Institutional access required to save reports.");
+            toast.error("Sign in to save articles.");
             return;
         }
 

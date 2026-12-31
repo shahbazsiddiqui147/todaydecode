@@ -54,7 +54,7 @@ export const RiskAssessmentTemplate: React.FC<RiskAssessmentTemplateProps> = ({
                 {/* Primary Risk Metric */}
                 <div className="lg:col-span-4 flex flex-col justify-center items-center lg:items-end">
                     <div className="p-8 bg-slate-900/50 border border-white/5 rounded-3xl text-center w-full max-w-[280px] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-                        <div className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-4">Strategic Risk Rating</div>
+                        <div className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] mb-4">Risk level</div>
                         <div className={cn(
                             "text-7xl font-black tracking-tighter tabular-nums mb-2",
                             article.riskScore > 75 ? "text-accent-red" : article.riskScore > 40 ? "text-yellow-500" : "text-accent-green"
@@ -119,7 +119,7 @@ export const RiskAssessmentTemplate: React.FC<RiskAssessmentTemplateProps> = ({
                     <div className="p-6 bg-accent-red/5 border border-accent-red/10 rounded-2xl relative overflow-hidden">
                         <BarChart3 className="absolute -right-4 -bottom-4 h-24 w-24 opacity-5 text-accent-red" />
                         <p className="text-sm font-medium text-slate-300 leading-relaxed italic relative z-10">
-                            Current modeling suggests a directional shift toward {article.riskScore > 50 ? 'intensified fragmentation' : 'moderate stabilization'} over the next 90-day cycle. Stakeholders should prioritize liquidity and secondary contingency protocols.
+                            Current modeling suggests a directional shift toward {article.riskScore > 50 ? 'intensified fragmentation' : 'moderate stabilization'} over the next 90-day cycle. Stakeholders should prioritize liquidity and secondary contingency plans.
                         </p>
                     </div>
                 </div>
@@ -152,7 +152,7 @@ export const RiskAssessmentTemplate: React.FC<RiskAssessmentTemplateProps> = ({
 
                         <div className="p-8 bg-secondary/30 border border-border/10 rounded-3xl">
                             <div className="flex items-center justify-between mb-6">
-                                <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Risk Audit Nodes</h4>
+                                <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Risk factors</h4>
                                 <ShieldAlert className="h-3 w-3 text-accent-red" />
                             </div>
                             <div className="space-y-4 font-mono text-[11px] text-slate-500">

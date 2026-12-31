@@ -67,12 +67,13 @@ export default function ArticleEditor({ article, initialCategories, initialAutho
         content: article?.content || "",
         status: article?.status || "DRAFT",
         format: (() => {
+            const raw = article?.format as string;
+            if (raw === "CURRENT_AFFAIRS") return "NEWS_BRIEF";
             const VALID_FORMATS = [
                 "POLICY_BRIEF", "STRATEGIC_REPORT", "COMMENTARY",
                 "SCENARIO_ANALYSIS", "RISK_ASSESSMENT", "DATA_INSIGHT",
-                "ANNUAL_OUTLOOK", "POLICY_TOOLKIT", "NEWS_BRIEF", "CURRENT_AFFAIRS"
+                "ANNUAL_OUTLOOK", "POLICY_TOOLKIT", "NEWS_BRIEF"
             ];
-            const raw = article?.format as string;
             return VALID_FORMATS.includes(raw) ? raw : "COMMENTARY";
         })(),
         isFeatured: article?.isFeatured || false,
@@ -192,7 +193,7 @@ export default function ArticleEditor({ article, initialCategories, initialAutho
             structuredData: {} // Reset structured data when protocol changes
         }));
         setIsProtocolPortalOpen(false);
-        toast.success(`Format set to ${format.replace(/_/g, ' ')}.`);
+        toast.success(`Format set to ${format === "STRATEGIC_REPORT" ? "Research Report" : format === "RISK_ASSESSMENT" ? "Risk Outlook" : format === "NEWS_BRIEF" ? "In Brief" : format.replace(/_/g, " ")}.`);
     };
 
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -458,7 +459,7 @@ export default function ArticleEditor({ article, initialCategories, initialAutho
                                         <div className="flex items-center gap-3">
                                             <Shield className="h-5 w-5 text-cyan-500" />
                                             <h2 className="text-sm font-black uppercase italic tracking-widest text-[#F1F5F9]">
-                                                {formData.format.replace(/_/g, ' ')} Format Fields
+                                                {formData.format === "STRATEGIC_REPORT" ? "Research Report" : formData.format === "RISK_ASSESSMENT" ? "Risk Outlook" : formData.format === "NEWS_BRIEF" || formData.format === "CURRENT_AFFAIRS" ? "In Brief" : formData.format.replace(/_/g, " ")} fields
                                             </h2>
                                         </div>
                                         <Button
@@ -468,7 +469,7 @@ export default function ArticleEditor({ article, initialCategories, initialAutho
                                             onClick={() => setIsProtocolPortalOpen(true)}
                                             className="h-8 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-cyan-500 border border-white/5 hover:border-cyan-500/20 rounded-xl"
                                         >
-                                            Switch Protocol
+                                            Switch format
                                         </Button>
                                     </div>
 
@@ -572,7 +573,7 @@ export default function ArticleEditor({ article, initialCategories, initialAutho
                                         {formData.format === "SCENARIO_ANALYSIS" && (
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 <div className="space-y-2">
-                                                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#F1F5F9] pl-1">Primary Signals to Watch</Label>
+                                                    <Label className="text-[10px] font-black uppercase tracking-widest text-[#F1F5F9] pl-1">Key indicators to watch</Label>
                                                     <Textarea
                                                         value={formData.structuredData?.signals || ""}
                                                         onChange={(e) => setFormData(prev => ({
@@ -631,7 +632,7 @@ export default function ArticleEditor({ article, initialCategories, initialAutho
                                             <div className="flex flex-col items-center justify-center py-12 text-center space-y-4">
                                                 <Database className="h-10 w-10 text-slate-800 animate-pulse" />
                                                 <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 italic max-w-xs">
-                                                    Standard institutional metadata active. Protocol-specific specialized fields for {formData.format} are coming in the next Foundry update.
+                                                    Standard institutional metadata active. Format-specific fields for {formData.format} are coming in the next Foundry update.
                                                 </p>
                                             </div>
                                         )}
@@ -1007,7 +1008,7 @@ export default function ArticleEditor({ article, initialCategories, initialAutho
 
                             <div className="space-y-3">
                                 <div className="flex items-center justify-between">
-                                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-100">Calculated Risk Index</Label>
+                                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-100">Risk level</Label>
                                     <span className={cn(
                                         "text-[10px] font-black px-2 py-0.5 rounded-full border",
                                         formData.riskLevel === "CRITICAL" ? "bg-red-500/20 text-red-400 border-red-500/30" :
@@ -1032,7 +1033,7 @@ export default function ArticleEditor({ article, initialCategories, initialAutho
                             <div className="space-y-4">
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-widest">
-                                        <span className="text-white font-black tracking-widest uppercase">Risk Intensity</span>
+                                        <span className="text-white font-black tracking-widest uppercase">Risk level</span>
                                         <span className="text-emerald-500">{formData.riskScore}%</span>
                                     </div>
                                     <input

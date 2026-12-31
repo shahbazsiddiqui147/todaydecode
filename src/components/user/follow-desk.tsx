@@ -21,7 +21,7 @@ export function FollowDesk({ type, id, label, className }: FollowDeskProps) {
     const handleFollow = () => {
         if (!session) {
             // In a real app, redirect to sign-in or show modal
-            alert("Please sign in to follow this research desk.");
+            alert("Please sign in to follow this topic.");
             return;
         }
         setIsFollowing(!isFollowing);
@@ -43,12 +43,12 @@ export function FollowDesk({ type, id, label, className }: FollowDeskProps) {
                 {isFollowing ? (
                     <>
                         <Check className="h-3 w-3" />
-                        <span>Following Desk</span>
+                        <span>Following</span>
                     </>
                 ) : (
                     <>
                         <Plus className="h-3 w-3" />
-                        <span>Follow {label} Desk</span>
+                        <span>Follow {label}</span>
                     </>
                 )}
             </motion.button>

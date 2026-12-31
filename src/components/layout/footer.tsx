@@ -6,9 +6,7 @@ import { fetchSiteSettings } from "@/lib/fetchers";
 import { prisma } from "@/lib/prisma";
 import { publicPath } from "@/lib/paths";
 import {
-    Shield,
     Globe,
-    Lock,
     ChevronRight,
     Twitter,
     Linkedin,
@@ -29,7 +27,6 @@ export async function Footer() {
                 where: {
                     isVisible: true,
                     parentId: null,
-                    articles: { some: { status: "PUBLISHED" } },
                 },
                 select: { name: true, slug: true },
                 orderBy: { order: 'asc' },
@@ -37,7 +34,7 @@ export async function Footer() {
             })
         ]);
     } catch (error) {
-        console.error("Institutional Footer Sync Failed:", error);
+        console.error("Footer data unavailable:", error);
     }
 
     const socialLinks = settings?.socialLinks || {};
@@ -51,8 +48,8 @@ export async function Footer() {
                     <Link href="/" className="text-2xl font-black tracking-tighter text-foreground uppercase italic dark:text-white">
                         Today Decode
                     </Link>
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-tight leading-relaxed max-w-xs">
-                        An independent think tank providing in-depth analysis and research on global affairs, policy, and geopolitical risk.
+                    <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
+                        An independent research institute publishing analysis of global affairs, policy, and the world economy.
                     </p>
                     <div className="flex items-center gap-3">
                         {hasActiveLinks ? (
@@ -72,25 +69,13 @@ export async function Footer() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="h-8 w-8 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-accent-red hover:bg-accent-red/5 transition-all group"
-                                        title={`${id.toUpperCase()} Terminal`}
+                                        title={id === "x" ? "X" : id.charAt(0).toUpperCase() + id.slice(1)}
                                     >
                                         <Icon className="h-4 w-4 text-muted-foreground group-hover:text-accent-red" />
                                     </a>
                                 );
                             })
-                        ) : (
-                            <>
-                                <div className="h-8 w-8 rounded-lg bg-secondary border border-border flex items-center justify-center">
-                                    <Shield className="h-4 w-4 text-accent-red" />
-                                </div>
-                                <div className="h-8 w-8 rounded-lg bg-secondary border border-border flex items-center justify-center">
-                                    <Globe className="h-4 w-4 text-accent-green" />
-                                </div>
-                                <div className="h-8 w-8 rounded-lg bg-secondary border border-border flex items-center justify-center">
-                                    <Lock className="h-4 w-4 text-yellow-500" />
-                                </div>
-                            </>
-                        )}
+                        ) : null}
                     </div>
                 </div>
 
@@ -128,7 +113,7 @@ export async function Footer() {
                                 {cat.name}
                             </Link>
                         )) : (
-                            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter italic">Coming soon</span>
+                            <span className="text-sm text-muted-foreground">Topics will be listed here.</span>
                         )}
                     </nav>
                 </div>

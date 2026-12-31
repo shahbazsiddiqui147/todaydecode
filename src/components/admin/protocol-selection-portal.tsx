@@ -46,7 +46,7 @@ const PROTOCOLS: Protocol[] = [
     },
     {
         id: "STRATEGIC_REPORT",
-        name: "Strategic Report",
+        name: "Research Report",
         description: "Deep-dive geopolitical and economic analysis.",
         icon: FileText,
         color: "text-emerald-500 bg-emerald-500/10"
@@ -67,7 +67,7 @@ const PROTOCOLS: Protocol[] = [
     },
     {
         id: "RISK_ASSESSMENT",
-        name: "Risk Assessment",
+        name: "Risk Outlook",
         description: "Quantitative evaluation of regional and sectoral volatility.",
         icon: Activity,
         color: "text-red-500 bg-red-500/10"
@@ -87,25 +87,11 @@ const PROTOCOLS: Protocol[] = [
         color: "text-indigo-500 bg-indigo-500/10"
     },
     {
-        id: "POLICY_TOOLKIT",
-        name: "Policy Toolkit",
-        description: "Frameworks and methodologies for operational response.",
-        icon: Zap,
-        color: "text-yellow-500 bg-yellow-500/10"
-    },
-    {
         id: "NEWS_BRIEF",
-        name: "News Brief",
-        description: "Concise reporting on breaking developments and key events.",
+        name: "In Brief",
+        description: "A short note on a recent development.",
         icon: Zap,
         color: "text-rose-500 bg-rose-500/10"
-    },
-    {
-        id: "CURRENT_AFFAIRS",
-        name: "Current Affairs",
-        description: "Timely analysis of evolving global developments.",
-        icon: Globe,
-        color: "text-teal-500 bg-teal-500/10"
     }
 ];
 

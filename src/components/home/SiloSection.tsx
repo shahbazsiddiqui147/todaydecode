@@ -27,7 +27,7 @@ export function SiloSection({ title, slug, articles }: SiloSectionProps) {
                     href={publicPath(slug)}
                     className="text-[9px] font-black text-muted-foreground hover:text-[#22D3EE] uppercase tracking-widest transition-colors flex items-center gap-2 group"
                 >
-                    Explore Silo
+                    View topic
                     <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                 </Link>
             </div>

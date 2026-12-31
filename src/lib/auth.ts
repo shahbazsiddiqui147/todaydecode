@@ -3,6 +3,7 @@ import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import { configuredPublicOrigin, toRelativeCallback } from "@/lib/public-origin";
 
 export const authOptions: NextAuthOptions = {
     adapter: PrismaAdapter(prisma) as any,
@@ -10,7 +11,7 @@ export const authOptions: NextAuthOptions = {
         CredentialsProvider({
             name: "Credentials",
             credentials: {
-                email: { label: "Email", type: "email", placeholder: "analyst@todaydecode.com" },
+                email: { label: "Email", type: "email", placeholder: "you@example.com" },
                 password: { label: "Password", type: "password" },
             },
             async authorize(credentials) {
@@ -46,6 +47,22 @@ export const authOptions: NextAuthOptions = {
         }),
     ],
     callbacks: {
+        async redirect({ url, baseUrl }) {
+            const origin = configuredPublicOrigin();
+            const fallback = origin || baseUrl;
+            if (url.startsWith("/")) return `${fallback}${toRelativeCallback(url)}`;
+            try {
+                const parsed = new URL(url);
+                const path = toRelativeCallback(url, "/");
+                if (parsed.origin === fallback || parsed.origin === baseUrl) {
+                    return `${fallback}${path}`;
+                }
+                // Never send the browser to a container bind address.
+                return `${fallback}${path}`;
+            } catch {
+                return fallback;
+            }
+        },
         async signIn({ user }) {
             if (user && (user as any).isApproved === false) {
                 throw new Error("ACCOUNT_PENDING_VERIFICATION");
@@ -71,6 +88,8 @@ export const authOptions: NextAuthOptions = {
     pages: {
         signIn: "/auth/signin/", // Trailing-slash requirement
     },
+    // Keep NextAuth redirects on the public origin when the container host is 0.0.0.0.
+    // The sign-in form itself uses a relative callback path.
     session: {
         strategy: "jwt",
     },

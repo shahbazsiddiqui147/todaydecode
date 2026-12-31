@@ -9,7 +9,7 @@ import {
     Settings,
     LogOut,
     ChevronRight,
-    ShieldCheck,
+    BookOpen,
     FileText,
     Image as ImageIcon,
     FileEdit,
@@ -146,7 +146,7 @@ export function Sidebar() {
                 <div className="flex items-center space-x-2.5">
                     <div className="flex items-center space-x-3">
                         <div className="border border-border dark:border-[#1E293B] p-2 rounded-xl bg-[#0F172A] dark:bg-[#020617] shadow-sm">
-                            <ShieldCheck className="h-5 w-5 text-[#22D3EE] dark:text-[#22D3EE]" />
+                            <BookOpen className="h-5 w-5 text-[#22D3EE] dark:text-[#22D3EE]" />
                         </div>
                         <span className="font-black uppercase tracking-tighter text-base text-[#22D3EE] dark:text-[#22D3EE] italic leading-none">
                             Editorial <span className="text-[#F1F5F9] dark:text-[#F1F5F9] not-italic font-medium">Dashboard</span>

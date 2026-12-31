@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldCheck, X, Info } from 'lucide-react';
+import { BookOpen, X, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function MethodologyBadge() {
@@ -22,7 +22,7 @@ export function MethodologyBadge() {
                 onClick={() => setIsOpen(true)}
                 className="inline-flex items-center space-x-1.5 px-2 py-1 rounded bg-accent-green/10 border border-accent-green/20 text-[10px] font-bold text-accent-green uppercase tracking-widest hover:bg-accent-green/20 transition-all group"
             >
-                <ShieldCheck className="h-3 w-3" />
+                <BookOpen className="h-3 w-3" />
                 <span>Verified Methodology</span>
                 <Info className="h-2.5 w-2.5 opacity-50 group-hover:opacity-100 transition-opacity" />
             </button>
@@ -46,7 +46,7 @@ export function MethodologyBadge() {
                             <div className="p-6 border-b border-border-slate bg-slate-950/50 flex items-center justify-between">
                                 <div>
                                     <h3 className="text-sm font-black text-white uppercase tracking-[0.2em]">
-                                        Strategic Methodology
+                                        Research methodology
                                     </h3>
                                     <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest mt-1">
                                         Today Decode E-E-A-T Framework

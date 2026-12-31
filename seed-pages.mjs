@@ -10,16 +10,16 @@ const pages = [
     metaDescription: 'About Us | Today Decode — Independent Geopolitical Think Tank',
     content: `
       <section>
-        <h2>Our Mission</h2>
+        <h2>Our purpose</h2>
         <p>Today Decode is an independent research institution dedicated to bridging the gap between academic rigor and policy relevance. We provide clear, data-driven analysis of the forces shaping our global landscape.</p>
       </section>
       <section>
         <h2>What We Do</h2>
-        <p>We focus on four core research areas: <strong>Economy</strong>, <strong>Energy</strong>, <strong>Security</strong>, and <strong>Technology</strong>. Our research is presented in structured formats designed for decision-makers, emphasizing clarity and actionable insights.</p>
+        <p>We publish research on geopolitics and international relations, the global economy and trade, conflict and security, governance, technology policy, energy and climate, society and development, and humanitarian affairs.</p>
       </section>
       <section>
         <h2>Our Approach</h2>
-        <p>Intellectual independence is our guiding principle. We utilize open-source intelligence, advanced data metrics, and a robust scenario analysis framework to identify risks and emerging trends before they reach a boiling point.</p>
+        <p>Intellectual independence is our guiding principle. We utilize open-source research, advanced data metrics, and a robust scenario analysis framework to identify risks and emerging trends before they reach a boiling point.</p>
       </section>
       <section>
         <h2>Our Contributors</h2>
@@ -81,15 +81,13 @@ const pages = [
         <h2>Publication Formats</h2>
         <ul>
           <li><strong>Policy Brief (1200-2500w):</strong> Decision-oriented summaries for executive leadership.</li>
-          <li><strong>Strategic Report (3000-12000w):</strong> Deep-dive geopolitical and economic analysis.</li>
+          <li><strong>Research Report (3000-12000w):</strong> Longer research on a major international or policy question.</li>
           <li><strong>Commentary (800-1200w):</strong> Expert-led perspective on shifting global currents.</li>
           <li><strong>Scenario Analysis (1500-3000w):</strong> Multi-path outcome forecasting for strategic planning.</li>
-          <li><strong>Risk Assessment (1200-2000w):</strong> Evaluation of regional and sectoral volatility.</li>
+          <li><strong>Risk Outlook (1200-2000w):</strong> An assessment of risks, exposure, and likely consequences.</li>
           <li><strong>Data Insight (600-1000w):</strong> Empirical analysis driven by proprietary metric tracking.</li>
           <li><strong>Annual Outlook (4000-8000w):</strong> High-level institutional forecasting for the year ahead.</li>
-          <li><strong>Policy Toolkit (1500-3000w):</strong> Methodologies for operational response.</li>
-          <li><strong>News Brief (400-800w):</strong> Concise reporting on breaking developments.</li>
-          <li><strong>Current Affairs (800-1500w):</strong> Timely analysis of evolving global developments.</li>
+          <li><strong>In Brief (400-1500w):</strong> A short note on a recent development.</li>
         </ul>
       </section>
       <section>
@@ -101,7 +99,7 @@ const pages = [
         <ol>
           <li>Create a contributor account via our <a href="/auth/signup/" class="text-accent-red hover:underline">portal</a>.</li>
           <li>Submit your draft through the "New Article" interface.</li>
-          <li>The Editorial Desk will review your submission within 7 days.</li>
+          <li>The editorial team will review your submission within 7 days.</li>
         </ol>
       </section>
       <section>
@@ -122,13 +120,13 @@ const pages = [
     content: `
       <section>
         <h2>Research Framework</h2>
-        <p>Our research is organized across a matrix of 4 core themes (Economy, Energy, Security, Technology) and 6 global regions (GLOBAL, MENA, APAC, EUROPE, AMERICAS, AFRICA).</p>
+        <p>Our research is organised by topic, including geopolitics, the global economy, conflict and security, governance, technology policy, energy and climate, society and development, and humanitarian affairs. Work may also be grouped by region.</p>
       </section>
       <section>
         <h2>Analytical Process</h2>
         <ol>
           <li><strong>Identify:</strong> Monitor global indicators for emerging trends.</li>
-          <li><strong>Research:</strong> Aggregating primary data and open-source intelligence.</li>
+          <li><strong>Research:</strong> Aggregating primary data and open-source research.</li>
           <li><strong>Analyze:</strong> Applying scenario modeling and risk scoring metrics.</li>
           <li><strong>Review:</strong> Peer and editorial verification of all findings.</li>
           <li><strong>Publish:</strong> Distribution via the Today Decode platform.</li>
@@ -176,7 +174,7 @@ const pages = [
       </section>
       <section>
         <h2>Corrections and Feedback</h2>
-        <p>We value accurate reporting. Please submit any feedback or requests for correction directly to the Editorial Desk.</p>
+        <p>We value accurate reporting. Please submit any feedback or requests for correction directly to the editorial team.</p>
       </section>
     `.trim()
   }

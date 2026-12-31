@@ -24,7 +24,7 @@ export default function AnalyticsPage() {
                 {[
                     { label: "Total Reach", value: "0", icon: Users },
                     { label: "Engagement Rate", value: "0%", icon: TrendingUp },
-                    { label: "Node Views", value: "0", icon: Eye },
+                    { label: "Page views", value: "0", icon: Eye },
                 ].map((stat, i) => (
                     <div key={i} className="bg-[#020617] border border-[#1E293B] p-8 rounded-3xl shadow-xl">
                         <stat.icon className="h-6 w-6 text-[#22D3EE] mb-4" />

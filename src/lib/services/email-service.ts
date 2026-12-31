@@ -33,9 +33,8 @@ export const emailService = {
         // Enforce trailing slash to ensure link integrity
         const articleUrl = `${SITE_URL}${publicPath(categoryPath, articleSlug)}`;
 
-        console.log(`[EmailService] Pulse Alert for ${userEmail}: New strategic analysis available.`);
-        console.log(`[EmailService] Artifact: ${articleTitle}`);
-        console.log(`[EmailService] Access Point: ${articleUrl}`);
+        console.log(`[EmailService] New article for ${userEmail}: ${articleTitle}`);
+        console.log(`[EmailService] Link: ${articleUrl}`);
 
         return {
             success: true,
@@ -47,7 +46,7 @@ export const emailService = {
      * Signup for "The Pulse"
      */
     async registerSubscriber(email: string, regions: string[]) {
-        console.log(`[EmailService] Registering new analyst: ${email} for regions: ${regions.join(', ')}`);
+        console.log(`[EmailService] Registering subscriber: ${email} for regions: ${regions.join(', ')}`);
         return { success: true };
     }
 };

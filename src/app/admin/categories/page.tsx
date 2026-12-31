@@ -85,7 +85,7 @@ export default function CategoriesPage() {
             const data = await getAdminCategories();
             setCategories(data as any);
         } catch (err) {
-            toast.error("Failed to connect to management node.");
+            toast.error("Could not save the category.");
         } finally {
             setLoading(false);
         }
@@ -111,7 +111,7 @@ export default function CategoriesPage() {
             });
 
             if (res.success) {
-                toast.success(editingCategory ? "Category node updated." : "New taxonomical node initialized.");
+                toast.success(editingCategory ? "Category updated." : "Category created.");
                 setIsModalOpen(false);
                 setEditingCategory(null);
                 setFormData({ name: "", slug: "", description: "", order: "0", isVisible: true, icon: "", leadAnalyst: "" });
@@ -120,22 +120,22 @@ export default function CategoriesPage() {
                 toast.error(res.error || "Database synchronization failed.");
             }
         } catch (err) {
-            toast.error("Network interface error.");
+            toast.error("Could not save the category.");
         }
     };
 
     const handleDeleteClick = async (id: string) => {
-        if (!confirm("Confirm Node Deletion? All child content will be disconnected.")) return;
+        if (!confirm("Delete this category? All child content will be disconnected.")) return;
         try {
             const res = await deleteCategory(id);
             if (res.success) {
-                toast.success("Taxonomical node purged.");
+                toast.success("Category deleted.");
                 loadCategories();
             } else {
-                toast.error(res.error || "Purge aborted.");
+                toast.error(res.error || "Could not delete.");
             }
         } catch (err) {
-            toast.error("Internal connection error.");
+            toast.error("Could not delete the category.");
         }
     };
 
@@ -159,7 +159,7 @@ export default function CategoriesPage() {
                             <TableHead className="py-5 pl-8 text-[#64748B] dark:text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Category</TableHead>
                             <TableHead className="text-[#64748B] dark:text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Structural Path (Slug)</TableHead>
                             <TableHead className="text-[#64748B] dark:text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">State</TableHead>
-                            <TableHead className="text-right pr-8 text-[#64748B] dark:text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Operations</TableHead>
+                            <TableHead className="text-right pr-8 text-[#64748B] dark:text-[#94A3B8] font-black uppercase text-[10px] tracking-widest">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -243,7 +243,7 @@ export default function CategoriesPage() {
                                 <h2 className="text-2xl font-black uppercase tracking-tighter text-[#F1F5F9]">
                                     {editingCategory ? "Update Category" : "New Category"}
                                 </h2>
-                                <p className="text-[10px] font-black uppercase tracking-widest text-[#94A3B8]">Institutional Authorization Required</p>
+                                <p className="text-[10px] font-black uppercase tracking-widest text-[#94A3B8]">Admin access required</p>
                             </div>
                             <button onClick={() => setIsModalOpen(false)} className="p-2 border border-[#1E293B] rounded-xl hover:bg-[#111827] text-[#94A3B8] transition-colors">
                                 <X className="h-4 w-4" />
@@ -327,7 +327,7 @@ export default function CategoriesPage() {
                                     </label>
                                     <Input
                                         className="h-12 rounded-xl bg-[#020617] border-[#1E293B] text-[#F1F5F9] text-sm font-bold placeholder:text-[#475569]"
-                                        placeholder="e.g. Strategic Oversight Group"
+                                        placeholder="e.g. Editorial team"
                                         value={formData.leadAnalyst}
                                         onChange={(e) => setFormData({ ...formData, leadAnalyst: e.target.value })}
                                     />

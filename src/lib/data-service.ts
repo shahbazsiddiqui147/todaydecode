@@ -29,7 +29,7 @@ export async function getBrentCrudePrice(): Promise<LiveMetric> {
 
 export async function getGlobalRiskIndex(): Promise<LiveMetric> {
     return {
-        label: "Global Risk Index",
+        label: "Research overview",
         value: 72,
         trend: 4.5,
         status: 'HIGH'

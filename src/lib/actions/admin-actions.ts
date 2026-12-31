@@ -39,8 +39,8 @@ const ArticleSchema = z.object({
     title: z.string().min(2, "Title is too short."),
     slug: z.string().optional().nullable(), // Allow optional for auto-gen
     onPageLead: z.string().optional().nullable(),
-    summary: z.string().min(10, "Institutional Brief is too short."),
-    content: z.string().min(10, "Strategic report analysis is required."),
+    summary: z.string().min(10, "The summary is too short."),
+    content: z.string().min(10, "Article content is required."),
     status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]).default("DRAFT"),
     format: z.enum([
         "POLICY_BRIEF",
@@ -85,8 +85,8 @@ const ArticleSchema = z.object({
     metaDescription: z.string().optional().nullable(),
     auditNodes: z.string().optional().nullable(),
     researchArchive: z.string().optional().nullable(),
-    authorId: z.string().min(1, "Lead Analyst selection required."),
-    categoryId: z.string().min(1, "Strategic Silo selection required."),
+    authorId: z.string().min(1, "An author is required."),
+    categoryId: z.string().min(1, "A topic is required."),
     isPremium: z.boolean().default(false),
     publishedAt: z.date().optional().nullable(),
     featuredImage: z.string().optional().nullable(),
@@ -163,7 +163,7 @@ export async function upsertCategory(data: z.infer<typeof CategorySchema>) {
         if (error.code === 'P2002') {
             return { success: false, error: "URL path (slug) already exists." };
         }
-        return { success: false, error: "Institutional reconciliation failed." };
+        return { success: false, error: "Could not save the category." };
     }
 }
 
@@ -174,7 +174,7 @@ export async function deleteCategory(id: string) {
         revalidatePath("/");
         return { success: true };
     } catch (error) {
-        return { success: false, error: "Silo decommission failed." };
+        return { success: false, error: "Could not delete the category." };
     }
 }
 
@@ -217,9 +217,9 @@ export async function upsertAuthor(data: z.infer<typeof AuthorSchema>) {
             return { success: false, error: error.issues[0]?.message || "Validation failed." };
         }
         if (error.code === 'P2002') {
-            return { success: false, error: "Analyst ID (slug) must be unique." };
+            return { success: false, error: "That author URL is already in use." };
         }
-        return { success: false, error: "Analyst reconciliation failed." };
+        return { success: false, error: "Could not save the author." };
     }
 }
 
@@ -229,7 +229,7 @@ export async function deleteAuthor(id: string) {
         revalidatePath("/admin/authors/");
         return { success: true };
     } catch (error) {
-        return { success: false, error: "Analyst de-authorization failed." };
+        return { success: false, error: "Could not delete the author." };
     }
 }
 
@@ -239,7 +239,7 @@ export async function upsertArticle(data: z.infer<typeof ArticleSchema>) {
     try {
         const session = await getServerSession(authOptions);
         if (!session || !session.user || !["ADMIN", "EDITOR", "AUTHOR"].includes(session.user.role)) {
-            return { success: false, error: "Unauthorized access: Insufficient clearance." };
+            return { success: false, error: "You do not have permission to do that." };
         }
 
         const validated = ArticleSchema.parse(data);
@@ -248,7 +248,7 @@ export async function upsertArticle(data: z.infer<typeof ArticleSchema>) {
         if (session.user.role === "AUTHOR" && validated.id && validated.id !== "new-article") {
             const article = await prisma.article.findUnique({ where: { id: validated.id } });
             if (article && article.authorId !== session.user.id) {
-                return { success: false, error: "Access Denied: Institutional access integrity breach." };
+                return { success: false, error: "You can only edit your own articles." };
             }
         }
 
@@ -383,7 +383,7 @@ export async function deleteArticle(id: string) {
         revalidatePath("/");
         return { success: true };
     } catch (error) {
-        return { success: false, error: "Analysis decommission failed." };
+        return { success: false, error: "Could not delete this article." };
     }
 }
 
@@ -423,7 +423,7 @@ export async function upsertPage(data: z.infer<typeof PageSchema>) {
         if (error.code === 'P2002') {
             return { success: false, error: "Page path (slug) already exists." };
         }
-        return { success: false, error: "Institutional page reconciliation failed." };
+        return { success: false, error: "Could not save the page." };
     }
 }
 
@@ -435,7 +435,7 @@ export async function deletePage(id: string) {
         revalidatePath("/admin/pages/");
         return { success: true };
     } catch (error) {
-        return { success: false, error: "Institutional document decommissioning failed." };
+        return { success: false, error: "Could not delete this page." };
     }
 }
 
@@ -504,7 +504,7 @@ export async function upsertSiteSettings(data: z.infer<typeof SiteSettingsSchema
     try {
         const session = await getServerSession(authOptions);
         if (!session || session.user.role !== "ADMIN") {
-            return { success: false, error: "Unauthorized access: Master Admin clearance required." };
+            return { success: false, error: "Administrator access is required." };
         }
         const validated = SiteSettingsSchema.parse(data);
         const settings = await prisma.siteSettings.upsert({
@@ -596,7 +596,7 @@ export async function approveAnalyst(userId: string) {
         revalidatePath("/admin/contributors/");
         return { success: true };
     } catch (error) {
-        return { success: false, error: "Authorization failed." };
+        return { success: false, error: "Could not approve the account." };
     }
 }
 
@@ -624,7 +624,7 @@ export async function getAdminDashboardStats() {
         console.error("Critical error fetching admin stats:", error);
         return {
             success: false,
-            error: error.message || "Archive linkage failed."
+            error: error.message || "Could not save the page."
         };
     }
 }
@@ -633,7 +633,7 @@ export async function getAdminDashboardStats() {
 export async function getAdminUsers() {
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== "ADMIN") {
-        throw new Error("Master Admin clearance required.");
+        throw new Error("Administrator access is required.");
     }
     return await prisma.user.findMany({
         orderBy: { email: "asc" }
@@ -644,7 +644,7 @@ export async function updateUserRole(userId: string, role: "GUEST" | "AUTHOR" | 
     try {
         const session = await getServerSession(authOptions);
         if (!session || session.user.role !== "ADMIN") {
-            return { success: false, error: "Master Admin clearance required." };
+            return { success: false, error: "Administrator access is required." };
         }
 
         await prisma.user.update({
@@ -663,7 +663,7 @@ export async function approveUser(userId: string) {
     try {
         const session = await getServerSession(authOptions);
         if (!session || session.user.role !== "ADMIN") {
-            return { success: false, error: "Master Admin clearance required." };
+            return { success: false, error: "Administrator access is required." };
         }
 
         await prisma.user.update({
@@ -682,7 +682,7 @@ export async function deleteUser(userId: string) {
     try {
         const session = await getServerSession(authOptions);
         if (!session || session.user.role !== "ADMIN") {
-            return { success: false, error: "Master Admin clearance required." };
+            return { success: false, error: "Administrator access is required." };
         }
 
         await prisma.user.delete({
@@ -692,7 +692,7 @@ export async function deleteUser(userId: string) {
         revalidatePath("/admin/users/");
         return { success: true };
     } catch (error) {
-        return { success: false, error: "Personnel purging failed." };
+        return { success: false, error: "Could not delete the user." };
     }
 }
 
@@ -707,7 +707,7 @@ export async function createUser(data: z.infer<typeof CreateUserSchema>) {
     try {
         const session = await getServerSession(authOptions);
         if (!session || session.user.role !== "ADMIN") {
-            return { success: false, error: "Master Admin clearance required." };
+            return { success: false, error: "Administrator access is required." };
         }
 
         const validated = CreateUserSchema.parse(data);
@@ -732,7 +732,7 @@ export async function createUser(data: z.infer<typeof CreateUserSchema>) {
         if (error.code === 'P2002') {
             return { success: false, error: "Identity already exists in Registry." };
         }
-        return { success: false, error: "Personnel induction failed." };
+        return { success: false, error: "Could not add the user." };
     }
 }
 
@@ -775,7 +775,7 @@ export async function getAdminSubmissions(statusFilter?: string) {
 export async function reviewSubmission(submissionId: string, action: 'approve' | 'reject', reviewNote?: string) {
     const session = await getServerSession(authOptions);
     if (!session || !["ADMIN", "EDITOR"].includes(session.user.role)) {
-        return { success: false, error: "Unauthorized access: Insufficient clearance." };
+        return { success: false, error: "You do not have permission to do that." };
     }
 
     if (action === 'reject' && !reviewNote) {

@@ -255,7 +255,7 @@ export default function SubmissionsManager() {
                                         )}>
                                             {selectedSubmission.status.replace('_', ' ')}
                                         </span>
-                                        <span className="text-[9px] font-black uppercase tracking-widest text-[#64748B]">Node Review</span>
+                                        <span className="text-[9px] font-black uppercase tracking-widest text-[#64748B]">Review</span>
                                     </div>
                                     <h2 className="text-xl font-black uppercase italic tracking-tighter text-[#F1F5F9]">
                                         {selectedSubmission.title}
@@ -381,7 +381,7 @@ export default function SubmissionsManager() {
                                             className="h-10 px-8 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black uppercase tracking-widest text-[10px] shadow-lg shadow-rose-600/20"
                                         >
                                             {reviewing ? <Loader2 className="h-4 w-4 animate-spin" /> : <XCircle className="mr-2 h-4 w-4" />}
-                                            Purge Submission
+                                            Reject submission
                                         </Button>
                                     </div>
                                 </div>
@@ -392,7 +392,7 @@ export default function SubmissionsManager() {
                         {!showRejectInput && (
                             <div className="p-8 border-t border-[#1E293B] bg-[#020617]/30 flex flex-col md:flex-row items-center justify-between gap-6">
                                 <div className="hidden md:flex flex-col">
-                                    <span className="text-[10px] font-black text-[#64748B] uppercase tracking-widest">Protocol Action Required</span>
+                                    <span className="text-[10px] font-black text-[#64748B] uppercase tracking-widest">Review required</span>
                                     <span className="text-[9px] font-bold text-[#475569] uppercase italic">Awaiting administrative finality...</span>
                                 </div>
                                 <div className="flex flex-wrap items-center justify-center gap-4">

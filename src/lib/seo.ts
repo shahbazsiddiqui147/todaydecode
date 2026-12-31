@@ -6,19 +6,21 @@ export const SITE_URL = "https://www.todaydecode.com";
 const BRAND = "Today Decode";
 const TITLE_LIMIT = 60;
 const DESCRIPTION_LIMIT = 155;
-const DEFAULT_TITLE = "Today Decode — Global Strategic Analysis & Geopolitical Risk";
-const DEFAULT_DESCRIPTION = "Strategic analysis of Geopolitics, Economy, Security, and Global Shifts.";
+const DEFAULT_TITLE = "Today Decode — Independent Research and Analysis";
+const DEFAULT_DESCRIPTION = "Independent research and analysis on geopolitics, the global economy, and public policy.";
 const DEFAULT_OG_IMAGE = "/og-image.png";
 
 const FORMAT_LABELS: Record<string, string> = {
-    POLICY_BRIEF: "Institutional Policy Brief",
-    STRATEGIC_REPORT: "Executive Strategic Report",
-    RISK_ASSESSMENT: "Global Risk Assessment",
-    SCENARIO_ANALYSIS: "Strategic Scenario Forecast",
-    COMMENTARY: "Strategic Commentary",
-    DATA_INSIGHT: "Technical Data Insight",
-    ANNUAL_OUTLOOK: "Annual Strategic Outlook",
-    POLICY_TOOLKIT: "Institutional Policy Toolkit",
+    POLICY_BRIEF: "Policy Brief",
+    STRATEGIC_REPORT: "Research Report",
+    RISK_ASSESSMENT: "Risk Outlook",
+    SCENARIO_ANALYSIS: "Scenario Analysis",
+    COMMENTARY: "Commentary",
+    DATA_INSIGHT: "Data Insight",
+    ANNUAL_OUTLOOK: "Annual Outlook",
+    POLICY_TOOLKIT: "Policy Toolkit",
+    NEWS_BRIEF: "In Brief",
+    CURRENT_AFFAIRS: "In Brief",
 };
 
 /** Cut on a word boundary so meta descriptions stay inside a typical snippet. */
@@ -36,7 +38,7 @@ export function trimDescription(text: string, limit = 160): string {
 function formatDescription(description: string, articleFormat?: string): string {
     const body = trimDescription(description, 160);
     if (!articleFormat) return body;
-    const label = FORMAT_LABELS[articleFormat] || "Strategic Analysis";
+    const label = FORMAT_LABELS[articleFormat] || "Analysis";
     const prefixed = `[${label}] ${body}`;
     return prefixed.length <= DESCRIPTION_LIMIT ? prefixed : body;
 }

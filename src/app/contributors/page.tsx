@@ -46,15 +46,13 @@ const ROLES = [
 
 const FORMATS = [
     { name: "Policy Brief", count: "1200-2500w" },
-    { name: "Strategic Report", count: "3000-12000w" },
+    { name: "Research Report", count: "3000-12000w" },
     { name: "Commentary", count: "800-1200w" },
     { name: "Scenario Analysis", count: "1500-3000w" },
-    { name: "Risk Assessment", count: "1200-2000w" },
+    { name: "Risk Outlook", count: "1200-2000w" },
     { name: "Data Insight", count: "600-1000w" },
     { name: "Annual Outlook", count: "4000-8000w" },
-    { name: "Policy Toolkit", count: "1500-3000w" },
-    { name: "News Brief", count: "400-800w" },
-    { name: "Current Affairs", count: "800-1500w" }
+    { name: "In Brief", count: "400-1500w" }
 ];
 
 const STEPS = [

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!author) notFound();
 
     return constructMetadata({
-        title: `${author.name} | Strategic Analyst Profile`,
+        title: `${author.name} | Contributor`,
         description: `Professional strategic profile for ${author.name}. Role: ${author.role}. Sector Expertise: ${author.expertise.join(", ")}.`,
         path: `/author/${slug}/`,
     });
@@ -59,7 +59,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                             <div className="space-y-2">
                                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-accent-red/10 border border-accent-red/20">
                                     <span className="w-1.5 h-1.5 rounded-full bg-accent-red animate-pulse" />
-                                    <span className="text-[10px] font-black text-accent-red uppercase tracking-[0.2em]">Authorized Research Fellow</span>
+                                    <span className="text-[10px] font-black text-accent-red uppercase tracking-[0.2em]">Contributor</span>
                                 </div>
                                 <h1 className="text-4xl md:text-6xl font-black text-[#22D3EE] uppercase tracking-tighter leading-none">
                                     {author.name}
@@ -97,7 +97,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                     </section>
 
                     <section className="p-8 rounded-3xl bg-secondary/30 dark:bg-[#111827] border border-border-slate dark:border-[#1E293B] space-y-6 backdrop-blur-sm">
-                        <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 dark:text-[#94A3B8] pb-4 border-b border-border/10">Strategic Specializations</h2>
+                        <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 dark:text-[#94A3B8] pb-4 border-b border-border/10">Areas of expertise</h2>
                         <div className="flex flex-wrap gap-2">
                             {author.expertise?.map((exp: string, i: number) => (
                                 <div key={i} className="flex items-center space-x-2 px-4 py-2 bg-slate-900/50 border border-[#1E293B] rounded-xl group hover:border-[#F1F5F9] transition-all">
@@ -112,10 +112,10 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                 <div className="lg:col-span-8 space-y-10">
                     <div className="flex items-center justify-between border-b border-border-slate dark:border-[#1E293B] pb-6">
                         <div className="space-y-1">
-                            <h2 className="text-xl font-black uppercase tracking-tighter text-slate-900 dark:text-white italic">Authorized Research Portfolio</h2>
+                            <h2 className="text-xl font-black uppercase tracking-tighter text-slate-900 dark:text-white italic">Published work</h2>
                             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest flex items-center gap-2">
                                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent-green" />
-                                Verified Institutional Dispatches
+                                Published articles
                             </p>
                         </div>
                         <div className="flex items-center space-x-2 text-[10px] font-black text-slate-500 uppercase tracking-widest">
@@ -140,7 +140,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
                         ) : (
                             <div className="col-span-full py-20 text-center border-2 border-dashed border-[#1E293B] rounded-[2.5rem]">
                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest italic">
-                                    Archive Initialized // No Datastreams Found
+                                    No published articles yet
                                 </p>
                             </div>
                         )}

@@ -35,10 +35,10 @@ export default async function AdminDashboard() {
                 <div className="space-y-1">
                     <div className="flex items-center space-x-2 text-[#64748B] dark:text-[#94A3B8] text-[10px] font-black uppercase tracking-[0.3em] mb-2">
                         <Activity className={cn("h-3 w-3", res.success ? "text-cyan-500" : "text-accent-red")} />
-                        <span>Platform Status: {res.success ? "Active" : "Degraded Linkage"}</span>
+                        <span>Site status: {res.success ? "Available" : "Unavailable"}</span>
                     </div>
                     <h1 className="text-4xl font-black tracking-tight text-[#22D3EE] dark:text-[#22D3EE] uppercase italic">Editorial <span className="text-[#F1F5F9] dark:text-[#F1F5F9] not-italic font-medium">Dashboard</span></h1>
-                    <p className="text-[#64748B] dark:text-[#94A3B8] font-medium border-l-2 border-[#CBD5E1] dark:border-[#1E293B] pl-4 py-1">Institutional management of global risk analysis and strategic repositories.</p>
+                    <p className="text-[#64748B] dark:text-[#94A3B8] font-medium border-l-2 border-[#CBD5E1] dark:border-[#1E293B] pl-4 py-1">Manage articles, topics, contributors, and site settings.</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <div className={cn(
@@ -48,7 +48,7 @@ export default async function AdminDashboard() {
                             : "bg-accent-red/10 border-accent-red/20 text-accent-red animate-pulse"
                     )}>
                         <Database className="h-3 w-3" />
-                        {res.success ? "Admin Active" : "Archive Link Offline"}
+                        {res.success ? "Signed in" : "Database unavailable"}
                     </div>
                     <Button variant="outline" className="rounded-xl border-border hover:bg-muted font-black uppercase tracking-widest text-[10px]">Refresh</Button>
                     <Link href="/admin/articles/">
@@ -65,7 +65,7 @@ export default async function AdminDashboard() {
                     { label: "Total Articles", value: statsData.totalArticles, icon: FileText, color: "text-[#22D3EE]" },
                     { label: "Pending Review", value: statsData.pendingReviews, icon: Clock, color: "text-[#64748B]" },
                     { label: "Authors", value: statsData.totalUsers, icon: Users, color: "text-[#F1F5F9]" },
-                    { label: "System Health", value: statsData.health, icon: Database, color: statsData.health === "OFFLINE" ? "text-accent-red" : "text-emerald-500" },
+                    { label: "Database", value: statsData.health, icon: Database, color: statsData.health === "OFFLINE" ? "text-accent-red" : "text-emerald-500" },
                 ].map((stat, i) => (
                     <div key={i} className="bg-[#020617] border border-[#1E293B] p-8 rounded-3xl shadow-2xl hover:shadow-cyan-500/5 transition-all group relative overflow-hidden">
                         <div className="relative z-10">
@@ -100,7 +100,7 @@ export default async function AdminDashboard() {
                             </div>
                             <div className="ml-auto flex items-center space-x-2 text-[10px] font-black bg-[#020617] border border-[#1E293B] px-3 py-1 rounded-full text-[#64748B] dark:text-[#94A3B8]">
                                 <ShieldCheck className={cn("h-3 w-3 mr-1", res.success ? "text-emerald-500" : "text-accent-red")} />
-                                <span>Session Active</span>
+                                <span>Signed in</span>
                             </div>
                         </div>
 
@@ -115,12 +115,12 @@ export default async function AdminDashboard() {
                                 </div>
                                 <div className="space-y-2">
                                     <p className="text-sm font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">
-                                        {res.success ? "Strategic Synchronization Level: High" : "Security Framework Breach"}
+                                        {res.success ? "Database connection is healthy" : "Database connection failed"}
                                     </p>
                                     <p className="text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed max-w-xs mx-auto font-black uppercase tracking-widest">
                                         {res.success
-                                            ? "All content is synced and up to date."
-                                            : "System link failure. Archive data unreachable. Maintenance required."}
+                                            ? "Articles, topics, and pages can be edited."
+                                            : "The database could not be reached. Check the connection and try again."}
                                     </p>
                                 </div>
                             </div>
@@ -134,20 +134,20 @@ export default async function AdminDashboard() {
                     <div className="bg-[#020617] border border-[#1E293B] rounded-[2rem] p-8 text-white shadow-2xl">
                         <div className="space-y-8">
                             <div className="space-y-3">
-                                <div className="text-2xl font-black tracking-tight uppercase leading-none italic text-[#F1F5F9]">Platform <span className="text-[#64748B]">Active {res.success ? "" : "(Compromised)"}</span></div>
+                                <div className="text-2xl font-black tracking-tight uppercase leading-none italic text-[#F1F5F9]">Site <span className="text-[#64748B]">{res.success ? "available" : "unavailable"}</span></div>
                                 <div className="text-[10px] text-[#64748B] leading-relaxed font-bold uppercase tracking-widest">
                                     {res.success
-                                        ? "Management controls initialized."
-                                        : "Framework integrity check failed. Data linkage unavailable."}
+                                        ? "Editorial tools are ready."
+                                        : "The database could not be reached."}
                                 </div>
                             </div>
 
                             <div className="space-y-4">
                                 {[
-                                    { label: "Auth Provider", value: "NextAuth v4" },
-                                    { label: "Data Engine", value: "Prisma Client" },
-                                    { label: "Cache Policy", value: "Vercel Edge" },
-                                    { label: "Session Integrity", value: res.success ? "Verified" : "Offline" }
+                                    { label: "Sign-in", value: "NextAuth" },
+                                    { label: "Database", value: "Prisma" },
+                                    { label: "Hosting", value: "Self-hosted" },
+                                    { label: "Session", value: res.success ? "Signed in" : "Unavailable" }
                                 ].map((row, i) => (
                                     <div key={i} className="flex items-center justify-between pb-4 border-b border-primary-foreground/5 last:border-0 last:pb-0">
                                         <span className="text-[10px] uppercase font-black tracking-widest text-primary-foreground/40">{row.label}</span>

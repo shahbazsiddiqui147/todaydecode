@@ -15,7 +15,7 @@ import {
     Info,
     ChevronRight,
     ExternalLink,
-    Shield
+    BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { submitArticle } from "@/lib/actions/user-actions";
 import { getAdminCategories } from "@/lib/actions/admin-actions";
-import { FORMAT_LABELS, REGION_LABELS } from "@/lib/constants/formats";
+import { PUBLIC_FORMATS, REGION_LABELS, formatLabel } from "@/lib/constants/formats";
 import Link from "next/link";
 
 export default function SubmitArticlePage() {
@@ -144,7 +144,7 @@ export default function SubmitArticlePage() {
             <div className="min-h-screen bg-[#020617] flex items-center justify-center p-6">
                 <div className="max-w-md w-full bg-card border border-border p-10 rounded-[2.5rem] text-center space-y-6 shadow-2xl">
                     <div className="h-20 w-20 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto border border-amber-500/20">
-                        <Shield className="h-10 w-10 text-amber-500" />
+                        <BookOpen className="h-10 w-10 text-amber-500" />
                     </div>
                     <div className="space-y-2">
                         <h1 className="text-2xl font-black uppercase italic tracking-tighter text-[#F1F5F9]">Pending Approval</h1>
@@ -207,7 +207,7 @@ export default function SubmitArticlePage() {
                                 <Textarea 
                                     value={formData.summary}
                                     onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
-                                    placeholder="Provide a concise briefing of your core arguments..."
+                                    placeholder="Summarise the main argument..."
                                     required
                                     className="min-h-[150px] bg-white dark:bg-[#0F172A] border-border rounded-xl p-6 text-sm font-medium leading-relaxed resize-none"
                                 />
@@ -223,9 +223,9 @@ export default function SubmitArticlePage() {
                                         <SelectValue placeholder="SELECT FORMAT" />
                                     </SelectTrigger>
                                     <SelectContent className="bg-[#0F172A] border-[#1E293B]">
-                                        {Object.entries(FORMAT_LABELS).map(([value, label]) => (
+                                        {PUBLIC_FORMATS.map((value) => (
                                             <SelectItem key={value} value={value} className="text-xs font-bold uppercase tracking-widest hover:bg-[#22D3EE] hover:text-[#020617]">
-                                                {label}
+                                                {formatLabel(value)}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -350,17 +350,17 @@ export default function SubmitArticlePage() {
                         <div className="relative z-10 space-y-8">
                             <div className="flex items-center gap-3 border-b border-[#1E293B] pb-6">
                                 <div className="h-10 w-10 rounded-xl bg-[#22D3EE]/10 flex items-center justify-center border border-[#22D3EE]/20">
-                                    <Shield className="h-5 w-5 text-[#22D3EE]" />
+                                    <BookOpen className="h-5 w-5 text-[#22D3EE]" />
                                 </div>
                                 <div>
                                     <h3 className="text-xs font-black uppercase tracking-widest italic text-[#F1F5F9]">Editorial Standards</h3>
-                                    <p className="text-[9px] font-bold text-[#64748B] uppercase tracking-tight italic">Submission Matrix v2.0</p>
+                                    <p className="text-[9px] font-bold text-[#64748B] uppercase tracking-tight italic">How submissions are reviewed</p>
                                 </div>
                             </div>
 
                             <div className="space-y-6">
                                 <div className="space-y-3">
-                                    <h4 className="text-[10px] font-black uppercase tracking-widest text-[#22D3EE]">Word Count Protocols</h4>
+                                    <h4 className="text-[10px] font-black uppercase tracking-widest text-[#22D3EE]">Word count</h4>
                                     <ul className="space-y-2">
                                         {[
                                             { label: "Briefs", range: "800 - 1,200 words" },
@@ -380,7 +380,7 @@ export default function SubmitArticlePage() {
                                     <div className="space-y-4">
                                         {[
                                             { step: "Editorial Intake", time: "24-48 Hours" },
-                                            { step: "Strategic Review", time: "3-5 Business Days" },
+                                            { step: "Editorial review", time: "3-5 Business Days" },
                                             { step: "Final Publication", time: "7-10 Days Total" }
                                         ].map((item, i) => (
                                             <div key={i} className="flex gap-3">
@@ -412,7 +412,7 @@ export default function SubmitArticlePage() {
                             <h4 className="text-[10px] font-black uppercase tracking-widest text-[#94A3B8]">Policy Note</h4>
                         </div>
                         <p className="text-[10px] font-medium text-[#64748B] leading-relaxed italic">
-                            Submissions are reviewed for objective analysis and verifiable data. Partisan advocacy or unverifiable claims will lead to instant node rejection.
+                            Submissions are reviewed for objective analysis and verifiable data. Partisan advocacy or unverifiable claims will not be published.
                         </p>
                     </div>
                 </div>

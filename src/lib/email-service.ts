@@ -1,6 +1,6 @@
 /**
  * Institutional Email Service for Today Decode
- * Handles automated risk alerts and strategic briefings.
+ * Handles reader notifications and research updates.
  */
 
 interface EmailPayload {
@@ -26,10 +26,10 @@ export const emailService = {
     },
 
     /**
-     * Weekly Strategic Digest
+     * Weekly research digest
      */
     async sendWeeklyDigest(to: string, articles: any[]) {
-        console.log(`[EmailService] Delivering weekly strategic digest to: ${to}`);
+        console.log(`[EmailService] Delivering weekly research digest to: ${to}`);
         return { success: true };
     },
 
@@ -37,7 +37,7 @@ export const emailService = {
      * Signup for "The Pulse"
      */
     async registerSubscriber(email: string, regions: string[]) {
-        console.log(`[EmailService] Registering new analyst: ${email} for regions: ${regions.join(', ')}`);
+        console.log(`[EmailService] Registering subscriber: ${email} for regions: ${regions.join(', ')}`);
         return { success: true };
     }
 };

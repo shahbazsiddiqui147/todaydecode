@@ -117,7 +117,7 @@ export function PromptLibrary({ isOpen, onClose }: PromptLibraryProps) {
                                     <button
                                         onClick={() => {
                                             navigator.clipboard.writeText(masterPrompt.system);
-                                            toast.success("Master Prompt copied.");
+                                            toast.success("Prompt copied.");
                                         }}
                                         className="w-full flex items-center justify-center gap-2 py-3 bg-accent-red text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-red-600 transition-all"
                                     >
@@ -152,8 +152,8 @@ export function PromptLibrary({ isOpen, onClose }: PromptLibraryProps) {
                                 <div className="flex items-center gap-4 text-slate-500">
                                     <Globe className="h-5 w-5 opacity-30" />
                                     <p className="text-[9px] font-bold uppercase tracking-widest leading-relaxed">
-                                        Today Decode Institutional Research // <br />
-                                        Copyright © 2026 Institutional Analytics Group
+                                        Today Decode research prompts<br />
+                                        Copyright © 2026 Today Decode
                                     </p>
                                 </div>
                             </div>

@@ -10,8 +10,8 @@ export function ManageSubscriptionButton() {
     const handlePortalRedirect = async () => {
         setLoading(true);
         try {
-            toast.info("Platform Maintenance", {
-                description: "The automated billing portal is currently offline for system upgrades."
+            toast.info("Membership billing", {
+                description: "Online billing is not available yet. See the about page for membership details."
             });
             setTimeout(() => {
                 window.location.href = "/about-us/";

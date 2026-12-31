@@ -8,7 +8,6 @@ import { ClientLayout } from "@/components/layout/client-layout";
 import { PreviewBanner } from "@/components/ui/PreviewBanner";
 import {
   fetchShellCategories,
-  fetchShellMetrics,
   fetchHighestRiskAlert,
   fetchHeaderNavigation,
   fetchSideNavigation,
@@ -34,14 +33,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Today Decode — Global Strategic Analysis & Geopolitical Risk",
-  description: "Strategic analysis of Geopolitics, Economy, Security, and Global Shifts.",
+  title: "Today Decode — Independent Research and Analysis",
+  description: "Independent research and analysis on geopolitics, the global economy, and public policy.",
 };
 
 async function ShellDataWrapper({ children }: { children: React.ReactNode }) {
-  const [categories, metrics, highestRiskAlert, headerNav, sideNav, settings] = await Promise.all([
+  const [categories, highestRiskAlert, headerNav, sideNav, settings] = await Promise.all([
     fetchShellCategories(),
-    fetchShellMetrics(),
     fetchHighestRiskAlert(),
     fetchHeaderNavigation(),
     fetchSideNavigation(),
@@ -52,7 +50,6 @@ async function ShellDataWrapper({ children }: { children: React.ReactNode }) {
     <ClientLayout
       isMaintenanceMode={settings.maintenanceMode}
       initialCategories={categories}
-      initialMetrics={metrics}
       initialAlert={highestRiskAlert as any}
       headerNavigation={headerNav}
       sideNavigation={sideNav}

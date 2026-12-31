@@ -1,209 +1,266 @@
-import { getMapRegionData, getHomepageStats } from "@/lib/actions/public-actions";
-import { getDashboardMetrics } from "@/lib/data-service";
-import { LandingHero } from "@/components/marketing/landing-hero";
-import { RiskGauge } from "@/components/metrics/risk-gauge";
-import { SiloSection } from "@/components/home/SiloSection";
-import { ScenarioForecast } from "@/components/analysis/scenario-forecast";
-import { ChevronRight, ShieldAlert, ShieldCheck, Zap } from "lucide-react";
+import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { constructMetadata } from "@/lib/seo";
 import { HomeJsonLd } from "@/components/seo/json-ld";
 import { publicPath } from "@/lib/paths";
+import { LandingHero } from "@/components/marketing/landing-hero";
+import { EmptyState } from "@/components/home/empty-state";
+import {
+    FORMAT_DESCRIPTIONS,
+    FORMAT_SLUGS,
+    PUBLIC_FORMATS,
+    formatLabel,
+    formatsForPublicListing,
+} from "@/lib/constants/formats";
 
 export const metadata = constructMetadata({
-  title: "Today Decode — Global Strategic Analysis & Geopolitical Risk",
-  description: "Strategic analysis of Geopolitics, Economy, Security, and Global Shifts.",
-  path: "/",
+    title: "Today Decode — Independent Research and Analysis",
+    description: "Independent research and analysis on geopolitics, the global economy, and public policy.",
+    path: "/",
 });
 
-export default async function Page() {
-  // 1. Concurrent fetching for maximum throughput.
-  // A database miss must not fail the build; the shell already degrades the same way.
-  let fetchedRegionData: Record<string, number> = {};
-  let fetchedStats = { hotspots: 0, reportsCount: 0, integrity: "Offline" };
-  let categoriesWithArticles: Array<{
+type ArticleCard = {
     id: string;
-    name: string;
+    title: string;
     slug: string;
-    articles: Array<{
-      id: string;
-      title: string;
-      slug: string;
-      featuredImage: string | null;
-      riskLevel: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
-      riskScore: number;
-    }>;
-  }> = [];
-  let riskAggregation: { _avg: { riskScore: number | null } } = { _avg: { riskScore: null } };
-  let featuredScenarioArticle: { scenarios?: unknown; category?: { slug?: string | null } | null; slug?: string | null } | null = null;
+    summary: string;
+    format: string;
+    publishedAt: Date;
+    featuredImage: string | null;
+    author: { name: string } | null;
+    category: { name: string; slug: string } | null;
+};
 
-  try {
-    const [regionData, stats, categories, risk, scenario] = await Promise.all([
-      getMapRegionData(),
-      getHomepageStats(),
-      prisma.category.findMany({
-        orderBy: { order: "asc" },
-        include: {
-          articles: {
-            where: { status: "PUBLISHED" as any },
-            orderBy: { publishedAt: "desc" },
-            take: 8,
-          }
-        }
-      }),
-      prisma.article.aggregate({
-        _avg: { riskScore: true },
-        where: { status: "PUBLISHED" as any }
-      }),
-      prisma.article.findFirst({
-        where: {
-          status: "PUBLISHED" as any,
-          isFeaturedScenario: true
-        },
-        include: {
-          category: { select: { slug: true } }
-        },
-        orderBy: { publishedAt: "desc" }
-      })
-    ]);
-    fetchedRegionData = regionData;
-    fetchedStats = stats;
-    categoriesWithArticles = categories;
-    riskAggregation = risk;
-    featuredScenarioArticle = scenario;
-  } catch (error) {
-    console.error("Homepage data unavailable:", error);
-  }
+function formatDate(value: Date) {
+    return new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+    }).format(value);
+}
 
-  const avgRisk = Math.round(riskAggregation._avg.riskScore || 50);
+function ArticlePreview({ article, featured = false }: { article: ArticleCard; featured?: boolean }) {
+    const href = publicPath(article.category?.slug, article.slug);
+    return (
+        <Link
+            href={href}
+            className="group block rounded-2xl border border-border bg-card p-6 hover:border-[#22D3EE]/40 transition-colors"
+        >
+            <p className="text-xs uppercase tracking-widest text-[#22D3EE]">
+                {formatLabel(article.format)}
+                {article.category?.name ? ` · ${article.category.name}` : ""}
+            </p>
+            <h3 className={`mt-3 font-semibold text-foreground group-hover:text-white ${featured ? "text-2xl md:text-3xl leading-tight" : "text-lg leading-snug"}`}>
+                {article.title}
+            </h3>
+            {article.summary && (
+                <p className={`mt-3 text-muted-foreground leading-relaxed ${featured ? "text-base" : "text-sm line-clamp-3"}`}>
+                    {article.summary}
+                </p>
+            )}
+            <p className="mt-4 text-xs text-slate-500">
+                {article.author?.name || "Today Decode"} · {formatDate(article.publishedAt)}
+            </p>
+        </Link>
+    );
+}
 
-  // Default values for Scenario Forecast if no featured scenario exists
-  const defaultScenarios = {
-    best: { title: "Optimal Resolution", description: "Stabilization through diplomatic frameworks and economic incentives.", impact: 22 },
-    likely: { title: "Regulated Tension", description: "Sustained competition within established international frameworks.", impact: 58 },
-    worst: { title: "Institutional Fracture", description: "Complete breakdown of security architecture and supply chain decoupling.", impact: 92 }
-  };
+export default async function Page() {
+    let featured: ArticleCard | null = null;
+    let latest: ArticleCard[] = [];
+    let topics: Array<{ id: string; name: string; slug: string; description: string | null; count: number }> = [];
+    let formatCounts: Record<string, number> = {};
 
-  const activeScenarios = (featuredScenarioArticle?.scenarios as any) || defaultScenarios;
-  const forecastHref = featuredScenarioArticle?.slug
-    ? publicPath(featuredScenarioArticle.category?.slug, featuredScenarioArticle.slug)
-    : null;
+    try {
+        const [featuredArticle, latestArticles, categories, groupedFormats] = await Promise.all([
+            prisma.article.findFirst({
+                where: { status: "PUBLISHED", isFeatured: true },
+                orderBy: { publishedAt: "desc" },
+                include: {
+                    author: { select: { name: true } },
+                    category: { select: { name: true, slug: true } },
+                },
+            }),
+            prisma.article.findMany({
+                where: { status: "PUBLISHED" },
+                orderBy: { publishedAt: "desc" },
+                take: 7,
+                include: {
+                    author: { select: { name: true } },
+                    category: { select: { name: true, slug: true } },
+                },
+            }),
+            prisma.category.findMany({
+                where: { isVisible: true, parentId: null },
+                orderBy: { order: "asc" },
+                include: {
+                    _count: {
+                        select: { articles: { where: { status: "PUBLISHED" } } },
+                    },
+                },
+            }),
+            prisma.article.groupBy({
+                by: ["format"],
+                where: { status: "PUBLISHED" },
+                _count: { format: true },
+            }),
+        ]);
 
-  const metrics = await getDashboardMetrics();
+        const lead = featuredArticle || latestArticles[0] || null;
+        featured = lead;
+        latest = latestArticles.filter((article) => article.id !== lead?.id).slice(0, 6);
+        topics = categories.map((category) => ({
+            id: category.id,
+            name: category.name,
+            slug: category.slug,
+            description: category.description,
+            count: category._count.articles,
+        }));
+        formatCounts = Object.fromEntries(
+            groupedFormats.map((row) => [row.format, row._count.format]),
+        );
+    } catch (error) {
+        console.error("Homepage data unavailable:", error);
+    }
 
-  // Filter out categories with zero published articles
-  const activeSilos = categoriesWithArticles.filter(cat => cat.articles.length > 0);
+    return (
+        <div className="flex flex-col w-full min-h-full bg-background text-foreground">
+            <HomeJsonLd />
+            <LandingHero />
 
-  return (
-    <div className="flex flex-col w-full min-h-full bg-[#F8FAFC] dark:bg-[#0A0F1E] text-foreground">
-      <HomeJsonLd />
-      <LandingHero regionData={fetchedRegionData} />
+            <main className="w-full">
+                <div className="max-w-6xl mx-auto px-6 py-16 space-y-20">
+                    <section className="space-y-6">
+                        <div className="flex items-end justify-between gap-4 border-b border-border pb-4">
+                            <h2 className="text-2xl font-semibold tracking-tight">Featured analysis</h2>
+                        </div>
+                        {featured ? (
+                            <ArticlePreview article={featured} featured />
+                        ) : (
+                            <EmptyState
+                                title="No featured analysis yet"
+                                description="The lead essay will appear here once the first article is published."
+                            />
+                        )}
+                    </section>
 
-      {/* Strategic Metrics Ribbon */}
-      <div className="border-y border-[#1E293B] bg-secondary/80 backdrop-blur-md sticky top-[64px] z-20 w-full">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-wrap md:flex-row items-center justify-between gap-6 md:gap-8">
-          <div className="flex items-center space-x-2">
-            <span className="text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground/40">Last Updated: {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase()} // 04:00 UTC</span>
-          </div>
+                    <section className="space-y-6">
+                        <div className="flex items-end justify-between gap-4 border-b border-border pb-4">
+                            <h2 className="text-2xl font-semibold tracking-tight">Latest analysis</h2>
+                        </div>
+                        {latest.length > 0 ? (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {latest.map((article) => (
+                                    <ArticlePreview key={article.id} article={article} />
+                                ))}
+                            </div>
+                        ) : (
+                            <EmptyState
+                                title="No analysis published yet"
+                                description="New research, commentary, and briefs will be listed here as they are published."
+                            />
+                        )}
+                    </section>
 
-          <div className="flex flex-wrap md:flex-row items-center justify-center md:justify-end gap-x-12 gap-y-6 flex-1 md:flex-initial">
-            <div className="flex flex-col min-w-[120px]">
-              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest text-center md:text-left">Global Risk Index</span>
-              <span className="text-sm font-black text-[#F1F5F9] italic tracking-tighter text-center md:text-left">{avgRisk < 0 ? '' : '+'}{avgRisk}%</span>
-            </div>
-            <div className="flex flex-col border-l border-border pl-12 min-w-[120px]">
-              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest text-center md:text-left">Brent Crude Output</span>
-              <span className="text-sm font-black text-foreground italic tracking-tighter text-center md:text-left">${metrics.oil.value}</span>
-            </div>
-            <div className="flex flex-col border-l border-border pl-12 min-w-[120px]">
-              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest text-center md:text-left">Articles Published</span>
-              <span className="text-sm font-black text-foreground italic tracking-tighter text-center md:text-left">{fetchedStats.reportsCount || 0}</span>
-            </div>
-          </div>
+                    <section className="space-y-6">
+                        <div className="border-b border-border pb-4">
+                            <h2 className="text-2xl font-semibold tracking-tight">Research by topic</h2>
+                            <p className="mt-2 text-sm text-muted-foreground">
+                                Browse the institute’s research programmes.
+                            </p>
+                        </div>
+                        {topics.length > 0 ? (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {topics.map((topic) => (
+                                    <Link
+                                        key={topic.id}
+                                        href={publicPath(topic.slug)}
+                                        className="rounded-2xl border border-border bg-card p-5 hover:border-[#22D3EE]/40 transition-colors"
+                                    >
+                                        <div className="flex items-start justify-between gap-4">
+                                            <h3 className="font-semibold text-foreground">{topic.name}</h3>
+                                            <span className="text-xs text-slate-500 shrink-0">
+                                                {topic.count} {topic.count === 1 ? "article" : "articles"}
+                                            </span>
+                                        </div>
+                                        <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                                            {topic.description || "Research and analysis on this topic will appear here."}
+                                        </p>
+                                    </Link>
+                                ))}
+                            </div>
+                        ) : (
+                            <EmptyState
+                                title="Topics will be listed here"
+                                description="Research programmes will appear once topics are available."
+                            />
+                        )}
+                    </section>
 
+                    <section className="space-y-6">
+                        <div className="border-b border-border pb-4">
+                            <h2 className="text-2xl font-semibold tracking-tight">Formats</h2>
+                            <p className="mt-2 text-sm text-muted-foreground">
+                                Browse publications by the form they take.
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {PUBLIC_FORMATS.map((format) => {
+                                const count = formatsForPublicListing(format).reduce(
+                                    (sum, key) => sum + (formatCounts[key] || 0),
+                                    0,
+                                );
+                                return (
+                                    <Link
+                                        key={format}
+                                        href={`/formats/${FORMAT_SLUGS[format]}/`}
+                                        className="rounded-2xl border border-border bg-card p-5 hover:border-[#22D3EE]/40 transition-colors"
+                                    >
+                                        <h3 className="font-semibold text-foreground">{formatLabel(format)}</h3>
+                                        <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                                            {FORMAT_DESCRIPTIONS[format]}
+                                        </p>
+                                        <p className="mt-4 text-xs text-slate-500">
+                                            {count} {count === 1 ? "article" : "articles"}
+                                        </p>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </section>
+
+                    <section className="rounded-3xl border border-border bg-card px-8 py-10 md:px-12">
+                        <p className="text-xs uppercase tracking-widest text-[#22D3EE]">About our research</p>
+                        <h2 className="mt-3 text-2xl md:text-3xl font-semibold tracking-tight">
+                            Independent analysis for readers who need a clear account of world affairs.
+                        </h2>
+                        <p className="mt-4 text-muted-foreground leading-relaxed max-w-3xl">
+                            Today Decode publishes research, commentary, and policy analysis. Our work is written for
+                            policymakers, scholars, and informed readers, and it is reviewed before publication.
+                        </p>
+                        <div className="mt-6 flex flex-wrap gap-4">
+                            <Link
+                                href="/about-us/"
+                                className="text-sm font-medium text-foreground border border-border px-4 py-2 rounded-lg hover:border-[#22D3EE]/50"
+                            >
+                                About the institute
+                            </Link>
+                            <Link
+                                href="/methodology/"
+                                className="text-sm font-medium text-foreground border border-border px-4 py-2 rounded-lg hover:border-[#22D3EE]/50"
+                            >
+                                How we work
+                            </Link>
+                            <Link
+                                href="/contributors/submit/"
+                                className="text-sm font-medium text-foreground border border-border px-4 py-2 rounded-lg hover:border-[#22D3EE]/50"
+                            >
+                                Contribute
+                            </Link>
+                        </div>
+                    </section>
+                </div>
+            </main>
         </div>
-      </div>
-
-      <main className="w-full flex flex-col items-center">
-        <div className="max-w-7xl w-full px-6 py-12 space-y-32">
-          {/* Strategic Silo Loop */}
-          <div className="space-y-32">
-            {activeSilos.map((silo) => (
-              <SiloSection
-                key={silo.id}
-                title={silo.name}
-                slug={silo.slug}
-                articles={silo.articles}
-              />
-            ))}
-          </div>
-
-          {/* Core Metric & Action Section */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-8 space-y-8">
-              <div className="flex items-center gap-3 border-b border-[#1E293B] pb-6">
-                <ShieldAlert className="h-5 w-5 text-accent-red" />
-                <h2 className="text-sm font-black uppercase tracking-[0.25em] text-foreground italic">
-                  Global Risk Index
-                </h2>
-              </div>
-              <div className="p-8 rounded-3xl border border-[#1E293B] bg-card shadow-xl space-y-12 relative overflow-hidden group">
-                <RiskGauge value={avgRisk} label="Risk Rating" />
-                <div className="space-y-4 pt-8 border-t border-border/10">
-                  <div className="flex items-start gap-4">
-                    <div className="h-1.5 w-1.5 rounded-full bg-accent-red mt-1.5 shrink-0" />
-                    <p className="text-[11px] font-medium text-muted-foreground uppercase leading-relaxed tracking-tight">
-                      Current geopolitical risk levels indicate <span className="text-foreground font-bold">{avgRisk > 60 ? 'elevated' : 'stable'} risk levels</span> across major global sectors.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 space-y-8">
-              <div className="p-8 rounded-3xl border border-[#1E293B] bg-accent-red shadow-2xl space-y-6 group cursor-pointer hover:bg-accent-red/90 transition-all">
-                <div className="flex items-center justify-between">
-                  <div className="p-2 bg-white/10 rounded-lg">
-                    <ShieldCheck className="h-5 w-5 text-white" />
-                  </div>
-                  <span className="text-[10px] font-black text-white/50 uppercase tracking-widest">Premium Access</span>
-                </div>
-                <h3 className="text-2xl font-black text-white uppercase italic tracking-tighter leading-none">
-                  Premium Research & <br />Analysis
-                </h3>
-                <button className="flex items-center text-[10px] font-black text-white uppercase tracking-[0.3em] gap-2 pt-2">
-                  Learn More <ChevronRight className="h-3 w-3" />
-                </button>
-              </div>
-            </div>
-          </section>
-
-          {/* Institutional Blocks */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-slate-100 dark:bg-[#111827] p-8 sm:p-12 rounded-[2.5rem] border border-[#1E293B] shadow-2xl relative overflow-hidden group">
-            <div className="lg:col-span-5 space-y-8">
-              <div className="space-y-4">
-                <div className="p-3 bg-accent-red/10 border border-accent-red/20 rounded-2xl w-fit">
-                  <Zap className="h-6 w-6 text-accent-red" />
-                </div>
-                <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-[#F1F5F9] uppercase tracking-tighter leading-[0.9] italic">
-                  Scenario <br />Forecasting
-                </h2>
-              </div>
-              <p className="text-slate-600 dark:text-[#94A3B8] font-medium text-lg max-w-sm tracking-tight leading-relaxed">
-                Explore scenario analysis across multiple geopolitical timelines with our forecasting tools.
-              </p>
-            </div>
-            <div className="lg:col-span-7 bg-white dark:bg-[#0A0F1E] rounded-3xl border border-[#1E293B] p-8 shadow-inner relative">
-              <div className="grayscale group-hover:grayscale-0 transition-all duration-700">
-                <ScenarioForecast
-                  scenarios={activeScenarios}
-                  href={forecastHref}
-                />
-              </div>
-            </div>
-          </section>
-        </div>
-      </main>
-    </div>
-  );
+    );
 }
